@@ -28,12 +28,16 @@ export function FinanchxLogo({
       <Image
         src={
           showText
-            ? "/logos/financhx_wordmark_blanco.png"
+            ? "/logos/financhx_horizontal_blanco.png"
             : "/logos/financhx_simbolo_blanco.png"
         }
-        alt="Financhx"
-        width={showText ? 1839 : 444}
-        height={showText ? 477 : 558}
+        alt={
+          showText
+            ? "Financhx — Financial Operating System"
+            : "Financhx"
+        }
+        width={showText ? 2463 : 444}
+        height={showText ? 723 : 558}
         sizes={showText ? "(max-width: 640px) 128px, 208px" : "36px"}
         className={`h-auto ${showText ? wordmarkWidth[size] : symbolWidth[size]}`}
       />

@@ -5,9 +5,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Financhx | Páginas web y tiendas online para comercios",
-  description:
-    "Creamos páginas web y tiendas online para comercios y negocios locales de Argentina. Pedí una demo gratis, sin compromiso.",
+  title: "Financhx — Financial Operating System",
   icons: {
     icon: [
       { url: "/favicon.ico" },
