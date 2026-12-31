@@ -6,7 +6,6 @@ import {
   Network, FileSpreadsheet, SearchX, History, RotateCcw,
   AlertCircle, ShieldAlert
 } from "lucide-react";
-import { RobotFloat } from "./RobotFloat";
 
 const problems = [
   {
@@ -137,25 +136,13 @@ export function ProblemSection() {
           ))}
         </div>
 
-        {/* Solution + Robot - horizontal layout */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-[1fr_0.8fr] gap-8 items-end">
-          {/* Left side: AI Explanation */}
+        <div className="mt-12 max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
             animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-            transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 5 * 0.08 }}
+            transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.4 }}
           >
             <AIExplanationCard />
-          </motion.div>
-
-          {/* Right side: Robot */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, filter: "blur(8px)" }}
-            animate={inView ? { opacity: 1, scale: 1, filter: "blur(0px)" } : {}}
-            transition={{ duration: 0.7, ease: [0.34, 1.56, 0.64, 1], delay: 5 * 0.08 + 0.1 }}
-            className="flex justify-center"
-          >
-            <RobotFloat />
           </motion.div>
         </div>
       </div>

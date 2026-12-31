@@ -8,6 +8,7 @@ import { Blocks } from "./vendor/ui-layouts/blocks";
 import { GapPattern } from "./vendor/ui-layouts/gap-pattern";
 import { TextReveal } from "./vendor/interior/TextReveal";
 import { TiltCard, TiltCardItem } from "./vendor/spectrum-ui/tilt-card";
+import { RobotFloat } from "./RobotFloat";
 
 const ledgerItems = [
   {
@@ -78,6 +79,10 @@ export function Hero() {
       {/* Gradientes sutiles monocromáticos (Negro y Blanco puro) */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(255,255,255,0.08),transparent_70%)]" />
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_40%_at_50%_120%,rgba(255,255,255,0.03),transparent_70%)]" />
+
+      <div className="pointer-events-none absolute inset-x-0 top-24 z-[1] flex justify-center">
+        <RobotFloat />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         {/* TEXTO Y TITULARES */}

@@ -8,11 +8,9 @@ const Spline = dynamic(() => import("@splinetool/react-spline"), {
   ssr: false,
   loading: () => (
     <div
-      aria-label="Cargando escena 3D"
-      className="flex h-full w-full items-center justify-center bg-[#070708]"
-      role="status"
+      aria-hidden="true"
+      className="h-full w-full"
     >
-      <span className="size-6 animate-spin rounded-full border-2 border-white/10 border-t-white/60" />
     </div>
   ),
 });
@@ -30,10 +28,21 @@ export function SplineScene({ scene, className, onLoad }: SplineSceneProps) {
       const isMobile =
         typeof window !== "undefined" &&
         (window.innerWidth < 768 || "ontouchstart" in window);
+      const device =
+        typeof navigator === "undefined"
+          ? null
+          : (navigator as Navigator & { deviceMemory?: number });
+      const lowEndDevice =
+        device !== null &&
+        (device.deviceMemory !== undefined && device.deviceMemory <= 2 ||
+          device.hardwareConcurrency <= 4 &&
+            (device.deviceMemory === undefined || device.deviceMemory <= 4));
 
-      const targetPixelRatio = isMobile
-        ? 0.75
-        : Math.min(window.devicePixelRatio || 1, 1.25);
+      const targetPixelRatio = lowEndDevice
+        ? 0.5
+        : isMobile
+          ? 0.75
+          : Math.min(window.devicePixelRatio || 1, 1.25);
 
       // Si el renderer interno de Three.js está disponible en Spline:
       // @ts-expect-error internal Spline renderer access
