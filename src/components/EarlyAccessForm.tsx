@@ -10,6 +10,7 @@ import {
   Building,
   User,
   Phone,
+  MessageCircle,
 } from "lucide-react";
 import type { Dictionary } from "@/dictionaries/dictionaries";
 
@@ -239,17 +240,20 @@ export function EarlyAccessForm({ dict = DEFAULT_DICT }: EarlyAccessFormProps) {
                     </button>
                   </div>
 
-                  <p className="text-[10px] text-[#8F8F8F] text-center font-mono pt-1">
-                    ¿Preferís escribirnos directo?{" "}
+                  <div className="flex flex-col items-center gap-2 pt-2">
+                    <p className="text-xs text-[#A3A3A3] text-center">
+                      ¿Preferís escribirnos directo?
+                    </p>
                     <a
                       href="https://wa.me/5491151382047"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-xs font-semibold text-[#052E16] transition-colors hover:bg-[#20BD5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
                     >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       Hablemos por WhatsApp
                     </a>
-                  </p>
+                  </div>
                 </form>
               )}
             </div>

@@ -134,7 +134,7 @@ export function TransactionTableDemo() {
         defaultSort={{ columnId: "name", direction: "asc" }}
         rowHeight={48}
         markable
-        className="border-[#303030] bg-[#0D0D0D] dark:bg-[#0D0D0D]"
+        className="!border-[#303030] !bg-[#0D0D0D]"
       />
     </section>
   );

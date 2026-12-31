@@ -26,14 +26,14 @@ type SplineSceneProps = {
 export function SplineScene({ scene, className, onLoad }: SplineSceneProps) {
   const handleLoad = (splineApp: Application) => {
     try {
-      // Optimizamos el pixel ratio en dispositivos de alta densidad (móviles)
-      // En vez de renderizar a 3x o 4x (lo que satura la GPU móvil y genera tirones),
-      // lo limitamos a máximo 1.25x en pantallas táctiles y 1.5x en escritorio.
+      // Use fewer rendered pixels on phones to reduce GPU load on dense screens.
       const isMobile =
         typeof window !== "undefined" &&
         (window.innerWidth < 768 || "ontouchstart" in window);
 
-      const targetPixelRatio = isMobile ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5);
+      const targetPixelRatio = isMobile
+        ? 0.75
+        : Math.min(window.devicePixelRatio || 1, 1.25);
 
       // Si el renderer interno de Three.js está disponible en Spline:
       // @ts-expect-error internal Spline renderer access
