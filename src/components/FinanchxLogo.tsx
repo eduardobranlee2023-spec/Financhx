@@ -33,7 +33,7 @@ export function FinanchxLogo({
         }
         alt={
           showText
-            ? "Financhx — Financial Operating System"
+            ? "Financhx — Páginas web y tiendas online"
             : "Financhx"
         }
         width={showText ? 2463 : 444}

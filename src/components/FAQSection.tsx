@@ -7,53 +7,43 @@ import {
 
 const tabs: FaqTab[] = [
   {
-    label: "Demo",
+    label: "La demo",
     faqs: [
       {
-        question: "¿La demostración procesa conciliaciones reales?",
+        question: "¿De verdad la demo es sin compromiso?",
         answer:
-          "No. La demostración presenta escenarios ilustrativos para explicar un flujo; el producto está en desarrollo y todavía no procesa operaciones reales.",
+          "Sí. Armamos una muestra inicial con los datos de tu negocio para que veas el diseño y cómo funciona en el celular. Si no te convence, no pagás nada.",
       },
       {
-        question: "¿Qué representan las cifras que aparecen?",
+        question: "¿Qué necesito para empezar?",
         answer:
-          "Son datos de ejemplo para ilustrar la interfaz; no representan operaciones de clientes ni resultados reales.",
+          "Solo el nombre de tu negocio, a qué te dedicás y algunas fotos de tus productos o local. Nosotros nos encargamos del resto.",
       },
     ],
   },
   {
-    label: "Financhx",
+    label: "Tiempos",
     faqs: [
       {
-        question: "¿Financhx es un banco o brinda asesoramiento financiero?",
+        question: "¿Cuánto tarda en estar lista mi web?",
         answer:
-          "No. Financhx desarrolla software para operaciones empresariales; no es una entidad bancaria, no custodia fondos ni ofrece asesoramiento financiero o impositivo.",
-      },
-      {
-        question: "¿Pueden desarrollar software a medida?",
-        answer:
-          "Sí. La división de ingeniería digital recibe consultas para aplicaciones web, sistemas internos, automatización e integraciones empresariales.",
+          "La demo la tenés en 24 a 48 horas. Una vez aprobada, tu página o tienda online queda publicada y funcionando en pocos días.",
       },
     ],
   },
   {
-    label: "Datos",
+    label: "Después de publicar",
     faqs: [
       {
-        question: "¿La demo lee o envía los archivos seleccionados?",
+        question: "¿Qué pasa si después quiero cambiar precios o agregar productos?",
         answer:
-          "No. El cargador actual solo muestra el nombre y tamaño del archivo seleccionado. No lee su contenido ni lo envía a un servidor.",
-      },
-      {
-        question: "¿Las métricas son resultados de clientes?",
-        answer:
-          "No. Las cifras del prototipo son datos ilustrativos; no representan resultados reales ni garantizan desempeño.",
+          "Contás con nuestro plan de mantenimiento mensual: nos avisás por WhatsApp y nosotros hacemos los cambios por vos.",
       },
     ],
   },
 ];
 
-export function FAQSection({ lang = 'es' }: { lang?: string }) {
+export function FAQSection() {
   return (
     <section
       id="preguntas"
@@ -63,22 +53,21 @@ export function FAQSection({ lang = 'es' }: { lang?: string }) {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div className="max-w-xl">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#C5C5C5]">
-            Información clara
+            Respuestas sin vueltas
           </p>
           <h2
             id="faq-title"
             className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
           >
-            Antes de empezar, lo importante.
+            Preguntas frecuentes.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#C5C5C5]">
-            Qué es Financhx hoy, qué es demostrativo y cómo se tratan los datos
-            en esta experiencia.
+            Lo que necesitás saber antes de pedir tu muestra gratis.
           </p>
         </div>
         <FAQTabsCard
           tabs={tabs}
-          footerLabel="Consultar sobre Financhx"
+          footerLabel="Pedir demo sin compromiso"
           onFooterClick={() =>
             document
               .getElementById("acceso-anticipado")

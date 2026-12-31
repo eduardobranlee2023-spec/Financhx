@@ -9,52 +9,48 @@ import {
   AlertCircle,
   Building,
   User,
-  Mail,
-  Briefcase,
+  Phone,
 } from "lucide-react";
 import type { Dictionary } from "@/dictionaries/dictionaries";
 
 interface EarlyAccessFormProps {
   dict?: Dictionary["earlyAccess"];
-  lang?: string;
 }
 
 const DEFAULT_DICT: Dictionary["earlyAccess"] = {
-  badge: "PROGRAMA PILOTO PRIVADO",
-  title: "Sumate a la validación temprana de Financhx.",
-  sub: "Buscamos directores de administración, contadores y CFOs dispuestos a probar nuestra arquitectura de conciliación y darnos feedback real antes del lanzamiento público.",
+  badge: "MUESTRA GRATIS · SIN COMPROMISO",
+  title: "Pedí una muestra gratis con el nombre de tu negocio",
+  sub: "Dejanos tus datos o escribinos directo por WhatsApp y te preparamos una muestra para que veas cómo quedaría tu página.",
   benefits: [
-    "Acceso prioritario a las primeras versiones funcionales de Reconcile.",
-    "Canal directo con el equipo de ingeniería para sugerir funciones.",
-    "Condiciones preferenciales de onboarding y puesta en marcha.",
+    "Muestra con el nombre y las fotos de tu negocio.",
+    "La recibís en 24 a 48 horas.",
+    "Si no te convence, no pagás nada.",
   ],
-  disclaimer: "No compartimos tus datos con terceros. Usados exclusivamente para coordinar demos y acceso piloto.",
+  disclaimer: "Usamos tus datos solo para preparar la muestra y contactarte.",
   form: {
-    name: "Nombre y Apellido",
-    company: "Empresa / Organización",
-    email: "Correo Corporativo",
-    role: "Cargo o Rol (Opcional)",
-    interest: "Interés Principal",
-    submit: "Solicitar acceso anticipado",
-    sending: "Validando datos...",
-    successTitle: "Solicitud Registrada",
-    successMsg: "Muchas gracias por tu interés en Financhx. Nos comunicaremos a tu correo corporativo dentro de las 48 horas hábiles.",
+    name: "Tu Nombre",
+    company: "Nombre de tu local / Rubro",
+    email: "Tu WhatsApp",
+    role: "Tu WhatsApp",
+    interest: "¿Qué te interesa más?",
+    submit: "Solicitar mi demo gratis",
+    sending: "Enviando tu solicitud...",
+    successTitle: "¡Solicitud recibida!",
+    successMsg: "Te escribimos por WhatsApp para coordinar tu muestra gratis.",
     interests: [
-      "Financhx Reconcile (Conciliación Bancaria)",
-      "Financhx Optimize (Flujo de Caja & Tesorería)",
-      "Financhx Ledger (Auditoría & Trazabilidad)",
-      "Desarrollo de Software a Medida",
+      "Página Web",
+      "Tienda Online",
+      "Asesoramiento",
     ],
   },
 };
 
-export function EarlyAccessForm({ dict = DEFAULT_DICT, lang = "es" }: EarlyAccessFormProps) {
+export function EarlyAccessForm({ dict = DEFAULT_DICT }: EarlyAccessFormProps) {
   const t = dict;
   const [formData, setFormData] = useState<EarlyAccessSubmission>({
     nombre: "",
     empresa: "",
-    email: "",
-    cargo: "",
+    whatsapp: "",
     interes: t.form.interests[0],
   });
 
@@ -75,7 +71,7 @@ export function EarlyAccessForm({ dict = DEFAULT_DICT, lang = "es" }: EarlyAcces
         setErrorMsg(res.message);
       }
     } catch {
-      setErrorMsg(lang === "en" ? "An error occurred. Please try again." : "Ocurrió un error al procesar tu solicitud. Por favor intentá nuevamente.");
+      setErrorMsg("Ocurrió un error al procesar tu solicitud. Por favor, intentá nuevamente.");
     } finally {
       setLoading(false);
     }
@@ -139,11 +135,11 @@ export function EarlyAccessForm({ dict = DEFAULT_DICT, lang = "es" }: EarlyAcces
                     <button
                       onClick={() => {
                         setSubmitted(false);
-                        setFormData({ nombre: "", empresa: "", email: "", cargo: "", interes: t.form.interests[0] });
+                        setFormData({ nombre: "", empresa: "", whatsapp: "", interes: t.form.interests[0] });
                       }}
                       className="px-4 py-2 rounded-lg bg-[#1B1B1B] text-xs font-mono text-[#D0D0D0] hover:text-white border border-[#303030]"
                     >
-                      {lang === "en" ? "Send another inquiry" : "Enviar otra consulta"}
+                      Enviar otra consulta
                     </button>
                   </div>
                 </div>
@@ -167,7 +163,7 @@ export function EarlyAccessForm({ dict = DEFAULT_DICT, lang = "es" }: EarlyAcces
                         required
                         value={formData.nombre}
                         onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                        placeholder={lang === "en" ? "e.g. John Smith" : "Ej. Martín Soler"}
+                        placeholder="Ej. Martín Soler"
                         className="w-full pl-9 pr-3.5 py-2.5 rounded-lg bg-[#101010] border border-[#303030] text-xs text-[#FFFFFF] placeholder-[#8F8F8F] focus:outline-none focus:border-[#E5E5E5]"
                       />
                     </div>
@@ -185,7 +181,7 @@ export function EarlyAccessForm({ dict = DEFAULT_DICT, lang = "es" }: EarlyAcces
                           required
                           value={formData.empresa}
                           onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
-                          placeholder={lang === "en" ? "Company name" : "Nombre de la empresa"}
+                          placeholder="Ej. Barbería El Tridente"
                           className="w-full pl-9 pr-3.5 py-2.5 rounded-lg bg-[#101010] border border-[#303030] text-xs text-[#FFFFFF] placeholder-[#8F8F8F] focus:outline-none focus:border-[#E5E5E5]"
                         />
                       </div>
@@ -193,35 +189,19 @@ export function EarlyAccessForm({ dict = DEFAULT_DICT, lang = "es" }: EarlyAcces
 
                     <div>
                       <label className="block text-xs font-mono text-[#D0D0D0] mb-1">
-                        {t.form.role}
+                        {t.form.role} *
                       </label>
                       <div className="relative">
-                        <Briefcase className="w-4 h-4 text-[#8F8F8F] absolute left-3 top-3" />
+                        <Phone className="w-4 h-4 text-[#8F8F8F] absolute left-3 top-3" />
                         <input
-                          type="text"
-                          value={formData.cargo}
-                          onChange={(e) => setFormData({ ...formData, cargo: e.target.value })}
-                          placeholder={lang === "en" ? "e.g. CFO, Controller" : "Ej. CFO, Contador, Admin"}
+                          type="tel"
+                          required
+                          value={formData.whatsapp}
+                          onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                          placeholder="+54 9 11 5138 2047"
                           className="w-full pl-9 pr-3.5 py-2.5 rounded-lg bg-[#101010] border border-[#303030] text-xs text-[#FFFFFF] placeholder-[#8F8F8F] focus:outline-none focus:border-[#E5E5E5]"
                         />
                       </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-mono text-[#D0D0D0] mb-1">
-                      {t.form.email} *
-                    </label>
-                    <div className="relative">
-                      <Mail className="w-4 h-4 text-[#8F8F8F] absolute left-3 top-3" />
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="name@company.com"
-                        className="w-full pl-9 pr-3.5 py-2.5 rounded-lg bg-[#101010] border border-[#303030] text-xs text-[#FFFFFF] placeholder-[#8F8F8F] focus:outline-none focus:border-[#E5E5E5]"
-                      />
                     </div>
                   </div>
 
@@ -260,9 +240,15 @@ export function EarlyAccessForm({ dict = DEFAULT_DICT, lang = "es" }: EarlyAcces
                   </div>
 
                   <p className="text-[10px] text-[#8F8F8F] text-center font-mono pt-1">
-                    {lang === "en"
-                      ? "Private validation phase. We do not sell your company's data."
-                      : "Fase de validación privada. No comercializamos datos de tu empresa."}
+                    ¿Preferís escribirnos directo?{" "}
+                    <a
+                      href="https://wa.me/5491151382047"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white transition-colors"
+                    >
+                      Hablemos por WhatsApp
+                    </a>
                   </p>
                 </form>
               )}

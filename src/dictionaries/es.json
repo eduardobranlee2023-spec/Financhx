@@ -1,189 +1,182 @@
 {
   "meta": {
-    "title": "Financhx — Financial Operating System",
-    "description": "Plataforma empresarial de software para centralizar, automatizar y auditar operaciones financieras. Reducí procesos manuales y conectá extractos bancarios con facturación en tiempo real."
+    "title": "Financhx — Páginas web y tiendas online para comercios",
+    "description": "Creamos páginas web y tiendas online para negocios locales de Argentina. Pedí una muestra gratis, sin compromiso y sin vueltas."
   },
   "navbar": {
-    "platform": "Plataforma",
-    "reconcile": "Reconcile",
-    "problem": "Problema",
-    "customSoftware": "Software a Medida",
+    "platform": "Soluciones",
+    "reconcile": "Cómo funciona",
+    "problem": "Por qué elegirnos",
+    "customSoftware": "Ejemplos",
     "faq": "Preguntas",
     "contact": "Contacto",
-    "earlyAccess": "Solicitar acceso anticipado",
+    "earlyAccess": "Pedir demo sin compromiso",
     "language": "EN"
   },
   "hero": {
-    "badge": "Financial Operating System · Acceso Anticipado",
-    "headline1": "Un solo lugar.",
-    "headline2": "Cada movimiento financiero.",
-    "sub": "Financhx centraliza extractos bancarios, automatiza reglas de conciliación y da trazabilidad en tiempo real — sin planillas.",
-    "cta": "Solicitar acceso anticipado",
-    "ctaSecondary": "Ver Demo",
+    "badge": "Agencia Web & E-commerce · Para comercios y negocios",
+    "headline1": "Tu negocio en internet,",
+    "headline2": "listo para vender. Sin vueltas.",
+    "sub": "Creamos la página web o tienda online de tu local. Antes de que pagues un peso, te armamos una muestra gratis con el nombre y las fotos de tu negocio.",
+    "cta": "Pedir demo sin compromiso",
+    "ctaSecondary": "Ver proyectos",
     "table": {
       "id": "ID",
-      "bank": "Cuenta Bancaria",
-      "type": "Tipo",
-      "bankAmount": "Monto Banco",
-      "voucher": "Comprobante",
-      "counterpart": "Contraparte",
-      "invoiceAmount": "Monto Factura",
+      "bank": "Tipo de sitio",
+      "type": "Proyecto",
+      "bankAmount": "Estado",
+      "voucher": "Negocio",
+      "counterpart": "Rubro",
+      "invoiceAmount": "Qué incluye",
       "status": "Estado",
       "detail": "Detalle",
       "time": "Tiempo",
-      "matched": "Conciliado",
-      "diff": "Diferencia",
+      "matched": "Tienda online",
+      "diff": "Página web",
       "all": "Todos"
     }
   },
   "stats": {
     "items": [
-      { "value": "98%", "label": "Precisión en conciliación" },
-      { "value": "10×", "label": "Más rápido que planillas" },
-      { "value": "-73%", "label": "Reducción de tiempo manual" },
-      { "value": "24/7", "label": "Visibilidad en tiempo real" }
+      { "value": "24 hs", "label": "Para recibir tu muestra" },
+      { "value": "3", "label": "Soluciones para tu local" },
+      { "value": "5", "label": "Proyectos para conocer" },
+      { "value": "Directo", "label": "Trato por WhatsApp" }
     ]
   },
   "problem": {
-    "badge": "El problema",
-    "title": "La conciliación manual es el cuello de botella que frena tus finanzas.",
-    "sub": "Cada mes, tu equipo contable pierde decenas de horas cruzando bancos, facturación e informes de cobranzas. Financhx elimina esa fricción.",
+    "badge": "Lo que le pasa a muchos comercios",
+    "title": "Tener presencia online no debería ser complicado.",
+    "sub": "Te ayudamos a mostrar tu negocio, responder consultas y mantener tu información al día.",
     "problems": [
       {
         "number": "01",
-        "title": "Fuentes financieras dispersas",
-        "desc": "Bancos, billeteras corporativas, pasarelas de pago y sistemas de facturación operan de manera aislada. Los equipos descargan extractos manualmente cada mes.",
-        "tag": "Sin fuente unificada de verdad financiera."
+        "title": "Depender solo de quien pasa por la puerta",
+        "desc": "Sin presencia en Google ni web propia, perdés clientes que buscan un negocio como el tuyo en tu zona.",
+        "tag": "Tu local no aparece cuando te están buscando."
       },
       {
         "number": "02",
-        "title": "Conciliaciones manuales en planillas",
-        "desc": "La dependencia de hojas de cálculo con macros frágiles genera cuellos de botella y error humano exponencial. Cientos de horas al mes perdidas.",
-        "tag": "Operaciones de bajo valor consumen equipos calificados."
+        "title": "Perder ventas por responder tarde en redes",
+        "desc": "Pasar precios y fotos uno por uno por mensaje te frena las ventas y te saca tiempo para atender.",
+        "tag": "Tus clientes esperan una respuesta para comprar."
       },
       {
         "number": "03",
-        "title": "Errores y desfasajes difíciles de detectar",
-        "desc": "Comisiones bancarias, retenciones IIBB o cobros duplicados pasan inadvertidos hasta el cierre de balance, cuando el daño ya es difícil de revertir.",
-        "tag": "Inconsistencias que impactan directamente la rentabilidad."
+        "title": "Páginas lentas o difíciles de usar en el celular",
+        "desc": "La mayoría de tus clientes entra desde el teléfono. Si tu web no carga rápido o se entiende poco, se va.",
+        "tag": "Una mala primera impresión te cuesta consultas."
       },
       {
         "number": "04",
-        "title": "Trazabilidad y auditoría inexistente",
-        "desc": "Reconstruir quién autorizó una imputación, qué comprobante la respaldó o en qué fecha ocurrió requiere largas cadenas de mails y archivos desactualizados.",
-        "tag": "Imposible superar auditorías sin fricción y demora."
+        "title": "Agencias caras que hablan en difícil",
+        "desc": "Presupuestos impagables y palabras raras no resuelven lo que tu local necesita hoy.",
+        "tag": "Necesitás soluciones claras y precios sin vueltas."
       },
       {
         "number": "05",
-        "title": "Procesos repetitivos que desgastan",
-        "desc": "Equipos contables calificados dedican la mayor parte de su jornada a tareas mecánicas de copiado y comparación en lugar de análisis estratégico.",
-        "tag": "Desgaste del equipo y postergación financiera crónica."
+        "title": "Falta de tiempo para actualizar precios y productos",
+        "desc": "Necesitás alguien que mantenga tu web al día mientras vos atendés tu negocio.",
+        "tag": "Tu página también necesita estar actualizada."
       }
     ]
   },
   "videoDemo": {
-    "badge": "Demo en vivo",
-    "title": "Ve Financhx en acción.",
-    "sub": "Observá cómo la plataforma automatiza la conciliación, centraliza fuentes y entrega trazabilidad de auditoría completa — en minutos.",
-    "cta": "Solicitar acceso anticipado",
-    "disclaimer": "Demo ilustrativo. Las cifras mostradas son ejemplos ficticios y no representan operaciones reales."
+    "badge": "Muestra de trabajos",
+    "title": "Una web que muestra lo mejor de tu negocio.",
+    "sub": "Mostrá tus productos, horarios y ubicación con una página simple de usar desde el celular.",
+    "cta": "Pedir demo sin compromiso",
+    "disclaimer": "Los ejemplos muestran páginas y tiendas online para negocios locales."
   },
   "platform": {
-    "badge": "Financhx OS",
-    "title": "Tres módulos. Un sistema operativo financiero.",
-    "sub": "Financhx no es solo una herramienta de conciliación. Es una infraestructura operativa integrada para el área financiera de tu empresa.",
+    "badge": "Soluciones para tu negocio",
+    "title": "Tres soluciones. Todo más simple.",
+    "sub": "Desde una página para tu local hasta una tienda online lista para vender, con ayuda directa cuando la necesites.",
     "modules": [
       {
         "tag": "MÓDULO 01",
-        "name": "Reconcile",
-        "status": "En Desarrollo",
-        "desc": "Motor automatizado de conciliación bancaria vs. facturación. Detecta coincidencias exactas, diferencias parciales y movimientos no identificados con reglas configurables.",
-        "features": ["Conciliación Banco ↔ Factura", "Motor de Reglas Configurable", "Deducciones de Retenciones y Comisiones", "Dashboard de Estado en Tiempo Real"]
+        "name": "Página Web Comercial",
+        "status": "Disponible",
+        "desc": "Una página rápida para mostrar tus horarios, ubicación en Google Maps, precios y un botón directo a tu WhatsApp.",
+        "features": ["Horarios y ubicación", "Lista de precios", "WhatsApp directo", "Diseño para celular"]
       },
       {
         "tag": "MÓDULO 02",
-        "name": "Optimize",
-        "status": "Planificado",
-        "desc": "Análisis de flujo de caja en tiempo real, proyecciones de pagos y gestión de tesorería. Convertí datos crudos en insights accionables para tu CFO.",
-        "features": ["Proyección de Flujo de Caja", "Proyecciones 30/60/90 Días", "Sistema de Alertas y Anomalías", "Reportes Ejecutivos"]
+        "name": "Tienda Online",
+        "status": "Disponible",
+        "desc": "Vendé las 24 horas con catálogo, carrito, cobros y envíos configurados.",
+        "features": ["Catálogo de productos", "Cobro con tarjeta o transferencia", "Envíos a todo el país", "Pedidos desde el celular"]
       },
       {
         "tag": "MÓDULO 03",
-        "name": "Ledger",
-        "status": "Planificado",
-        "desc": "Registro contable inmutable con log completo de operaciones, cadena de firma digital e integración con sistemas contables certificados.",
-        "features": ["Registro de Auditoría Inmutable", "Firma Digital de Asientos", "Integración con Sistemas Contables", "Cumplimiento Normativo"]
+        "name": "Mantenimiento y Actualizaciones",
+        "status": "Opcional",
+        "desc": "Nos avisás cuando cambien tus precios o tengas productos nuevos y nosotros hacemos los cambios por vos.",
+        "features": ["Actualización de precios", "Carga de productos", "Ayuda por WhatsApp", "Tu web siempre al día"]
       }
     ]
   },
   "earlyAccess": {
-    "badge": "PROGRAMA PILOTO PRIVADO",
-    "title": "Sumate a la validación temprana de Financhx.",
-    "sub": "Buscamos directores de administración, contadores y CFOs dispuestos a probar nuestra arquitectura de conciliación y darnos feedback real antes del lanzamiento público.",
+    "badge": "MUESTRA GRATIS · SIN COMPROMISO",
+    "title": "Pedí una muestra gratis con el nombre de tu negocio",
+    "sub": "Dejanos tus datos o escribinos directo por WhatsApp y te preparamos una muestra para que veas cómo quedaría tu página.",
     "benefits": [
-      "Acceso prioritario a las primeras versiones funcionales de Reconcile.",
-      "Influencia directa en el roadmap del producto desde la perspectiva del usuario empresarial.",
-      "Sin costo durante la fase piloto y precio preferencial en el lanzamiento."
+      "Muestra con el nombre y las fotos de tu negocio.",
+      "La recibís en 24 a 48 horas.",
+      "Si no te convence, no pagás nada."
     ],
-    "disclaimer": "No compartimos tus datos con terceros. Usados exclusivamente para coordinar demos y acceso piloto.",
+    "disclaimer": "Usamos tus datos solo para preparar la muestra y contactarte.",
     "form": {
-      "name": "Nombre completo",
-      "company": "Empresa",
-      "email": "Correo corporativo",
-      "role": "Cargo / Rol",
+      "name": "Tu Nombre",
+      "company": "Nombre de tu local / Rubro",
+      "email": "Tu WhatsApp",
+      "role": "Tu WhatsApp",
       "interest": "¿Qué te interesa más?",
-      "submit": "Solicitar acceso",
-      "sending": "Enviando...",
+      "submit": "Solicitar mi demo gratis",
+      "sending": "Enviando tu solicitud...",
       "successTitle": "¡Solicitud enviada!",
-      "successMsg": "Recibimos tu información. Nuestro equipo se comunicará contigo dentro de las 48 horas hábiles para coordinar una demo y el onboarding al piloto.",
-      "interests": [
-        "Financhx Reconcile (Conciliación Bancaria)",
-        "Financhx Optimize (Flujo de Caja & Tesorería)",
-        "Financhx Ledger (Auditoría & Trazabilidad)",
-        "Desarrollo de Software a Medida"
-      ]
+      "successMsg": "Recibimos tus datos. Te escribimos por WhatsApp para coordinar tu muestra gratis.",
+      "interests": ["Página Web", "Tienda Online", "Asesoramiento"]
     }
   },
   "faq": {
-    "title": "Preguntas Frecuentes",
-    "sub": "Respuestas rápidas sobre la demo, el producto y Financhx.",
+    "title": "Preguntas frecuentes",
+    "sub": "Respuestas claras antes de pedir tu muestra gratis.",
     "tabs": [
       {
         "label": "Demo",
         "faqs": [
-          { "question": "¿La demostración procesa conciliaciones reales?", "answer": "No. La demostración presenta escenarios ilustrativos para explicar un flujo; el producto está en desarrollo y todavía no procesa operaciones reales." },
-          { "question": "¿Qué representan las cifras que aparecen?", "answer": "Son datos de ejemplo para ilustrar la interfaz; no representan operaciones de clientes ni resultados reales." }
+          { "question": "¿De verdad la demo es sin compromiso?", "answer": "Sí. Armamos una muestra inicial con los datos de tu negocio para que veas el diseño y cómo funciona en el celular. Si no te convence, no pagás nada." },
+          { "question": "¿Qué necesito para empezar?", "answer": "Solo el nombre de tu negocio, a qué te dedicás y algunas fotos de tus productos o local. Nosotros nos encargamos del resto." }
         ]
       },
       {
-        "label": "Financhx",
+        "label": "Tiempos",
         "faqs": [
-          { "question": "¿Financhx es un banco o brinda asesoramiento financiero?", "answer": "No. Financhx desarrolla software para operaciones empresariales; no es una entidad bancaria, no custodia fondos ni ofrece asesoramiento financiero o impositivo." },
-          { "question": "¿Pueden desarrollar software a medida?", "answer": "Sí. La división de ingeniería digital recibe consultas para aplicaciones web, sistemas internos, automatización e integraciones empresariales." }
+          { "question": "¿Cuánto tarda en estar lista mi web?", "answer": "La demo la tenés en 24 a 48 horas. Una vez aprobada, tu página o tienda online queda publicada y funcionando en pocos días." }
         ]
       },
       {
-        "label": "Datos",
+        "label": "Después de publicar",
         "faqs": [
-          { "question": "¿La demo lee o envía los archivos seleccionados?", "answer": "No. El cargador actual solo muestra el nombre y tamaño del archivo seleccionado. No lee su contenido ni lo envía a un servidor." },
-          { "question": "¿Las métricas son resultados de clientes?", "answer": "No. Las cifras del prototipo son datos ilustrativos; no representan resultados reales ni garantizan desempeño." }
+          { "question": "¿Qué pasa si después quiero cambiar precios o agregar productos?", "answer": "Contás con nuestro plan de mantenimiento mensual: nos avisás por WhatsApp y nosotros hacemos los cambios por vos." }
         ]
       }
     ]
   },
   "footer": {
-    "tagline": "Software para simplificar, centralizar y automatizar operaciones financieras empresariales. Reduciendo procesos manuales y otorgando trazabilidad contable integral.",
-    "badge": "Hecho para empresas en crecimiento",
+    "tagline": "Creamos páginas web y tiendas online para comercios y negocios locales de Argentina.",
+    "badge": "Hecho para negocios locales",
     "country": "Argentina",
     "social": "Redes sociales",
-    "platformTitle": "Financhx OS",
+    "platformTitle": "Tu negocio en internet",
     "legalTitle": "Legal",
     "contactTitle": "Contacto",
     "links": {
-      "reconcile": "Reconcile",
-      "optimize": "Optimize (Planificado)",
-      "audit": "Auditoría & Trazabilidad",
-      "demo": "Video Demostración",
+      "reconcile": "Cómo funciona",
+      "optimize": "Soluciones",
+      "audit": "Proyectos",
+      "demo": "Pedir demo sin compromiso",
       "legal": "Aviso Legal",
       "privacy": "Política de Privacidad",
       "cookies": "Política de Cookies",
@@ -197,7 +190,7 @@
       "employmentLabel": "Empleo",
       "marketingLabel": "Marketing"
     },
-    "disclaimer": "Financhx es una plataforma de software en desarrollo diseñada para la gestión operativa, conciliación de movimientos y control administrativo de empresas. Financhx no es una entidad bancaria, compañía financiera regulada, billetera virtual ni plataforma de inversión o custodia de fondos.",
+    "disclaimer": "Financhx crea páginas web y tiendas online para comercios y negocios locales. Hablamos directo y te acompañamos para que tu sitio esté al día.",
     "copyright": "© 2026 Financhx Technologies. Todos los derechos reservados.",
     "privacyLink": "Privacidad",
     "termsLink": "Términos",
@@ -205,10 +198,10 @@
     "legalLink": "Aviso Legal"
   },
   "customSoftware": {
-    "badge": "Ingeniería Digital",
-    "title": "También desarrollamos software a medida.",
-    "sub": "Más allá de Financhx, nuestro equipo diseña y desarrolla aplicaciones web, sistemas internos e integraciones empresariales a pedido.",
-    "cta": "Hablemos de tu proyecto"
+    "badge": "Proyectos reales",
+    "title": "Negocios que ya confían en nosotros.",
+    "sub": "Sitios web y tiendas online pensados para que cada negocio se muestre mejor.",
+    "cta": "Pedir demo sin compromiso"
   },
   "legal": {
     "nav": {

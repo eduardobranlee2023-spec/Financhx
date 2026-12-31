@@ -6,7 +6,7 @@ import { NumberTicker } from '@/components/NumberTicker'
 const formatNumber = (value: number) =>
   new Intl.NumberFormat('es-AR').format(value)
 
-export const StatsBanner = ({ lang = 'es' }: { lang?: string }) => {
+export const StatsBanner = () => {
   return (
     <section className="overflow-hidden border-y border-[#292929] bg-[#050505] px-4 py-20 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
@@ -17,7 +17,7 @@ export const StatsBanner = ({ lang = 'es' }: { lang?: string }) => {
             viewport={{ once: true }}
             className="mb-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl"
           >
-            Conciliación con una lectura clara de cada movimiento.
+            Tu negocio también puede verse así de bien en internet.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -26,8 +26,8 @@ export const StatsBanner = ({ lang = 'es' }: { lang?: string }) => {
             transition={{ delay: 0.1 }}
             className="mx-auto max-w-2xl text-base leading-relaxed text-[#C5C5C5] sm:text-lg"
           >
-            Un vistazo al tipo de información que reúne Financhx Reconcile.
-            Estos valores son ilustrativos y no corresponden a operaciones reales.
+            Creamos páginas y tiendas online para comercios de Argentina.
+            Pedí una muestra gratis antes de decidir.
           </motion.p>
         </div>
 
@@ -57,19 +57,19 @@ export const StatsBanner = ({ lang = 'es' }: { lang?: string }) => {
                 transition={{ delay: 0.2, duration: 0.5 }}
                 className="mb-3 block text-7xl font-bold tracking-tight text-white md:text-8xl"
               >
-                <NumberTicker value={1428} format={formatNumber} />
+                <NumberTicker value={24} format={formatNumber} />
               </motion.span>
               <p className="text-lg font-medium text-[#E5E5E5] sm:text-2xl">
-                Movimientos conciliados en este escenario de muestra
+                Horas para tener tu primera muestra
               </p>
             </div>
           </motion.div>
 
           {/* Secondary Stats Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <StatBox number={1445} label="Movimientos incluidos" delay={0.3} />
-            <StatBox number={17} label="Casos para revisión" delay={0.4} />
-            <StatBox number={3} label="Diferencias detectadas" delay={0.5} />
+            <StatBox number={5} label="Proyectos para conocer" delay={0.3} />
+            <StatBox number={3} label="Soluciones para tu local" delay={0.4} />
+            <StatBox number={24} label="Horas para tu muestra" delay={0.5} />
           </div>
         </div>
       </div>

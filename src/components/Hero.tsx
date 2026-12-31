@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, ChevronRight, CheckCircle2, AlertTriangle, Clock, RefreshCw, Cpu, ShieldCheck, Layers, Building2 } from "lucide-react";
+import { ArrowRight, ChevronRight, CheckCircle2, AlertTriangle, RefreshCw, Cpu, ShieldCheck, Layers, Building2 } from "lucide-react";
 import SmoothFollower from "./vendor/cursify/SmoothFollower";
 import { Spotlight, SpotLightItem } from "./vendor/cursify/spotlight";
 import { Blocks } from "./vendor/ui-layouts/blocks";
@@ -12,37 +11,36 @@ import { TiltCard, TiltCardItem } from "./vendor/spectrum-ui/tilt-card";
 
 const ledgerItems = [
   {
-    id: "REC-8041",
-    banco: "Banco Galicia CC$ 4012-8",
-    tipo: "Transferencia Recibida",
-    montoBanco: "$4.850.000,00",
-    comprobante: "FC-A 0004-00018942",
-    contraparte: "TechCorp Soluciones S.A.",
-    cuit: "30-71458921-9",
-    montoFactura: "$4.850.000,00",
+    id: "WEB-01",
+    banco: "Tienda online",
+    tipo: "Catálogo de fragancias",
+    montoBanco: "Publicada",
+    comprobante: "Arabian Perfumes",
+    contraparte: "Perfumería",
+    cuit: "Diseñada para celular",
+    montoFactura: "Lista para vender",
     estado: "matched",
-    detalle: "100% Coincidencia CUIT + Monto",
+    detalle: "Catálogo y WhatsApp a un toque",
     diferencia: null,
-    tiempo: "12 min",
+    tiempo: "Disponible",
   },
   {
-    id: "REC-8042",
-    banco: "Santander Río CC$ 1198-2",
-    tipo: "Cobro Pasarela / Tarjeta",
-    montoBanco: "$1.212.500,00",
-    comprobante: "FC-B 0001-00005411",
-    contraparte: "Distribuidora Andina SRL",
-    cuit: "30-68912304-4",
-    montoFactura: "$1.250.000,00",
+    id: "WEB-02",
+    banco: "Sitio web",
+    tipo: "Página para barbería",
+    montoBanco: "Publicada",
+    comprobante: "Tridente Barber",
+    contraparte: "Barbería y servicios",
+    cuit: "Ubicación y horarios",
+    montoFactura: "Contacto directo",
     estado: "diff",
-    detalle: "Ret. IIBB 3.0% (-$37.500)",
-    diferencia: "-$37.500",
-    tiempo: "28 min",
+    detalle: "WhatsApp y datos del local",
+    diferencia: null,
+    tiempo: "Disponible",
   },
 ];
 
-export function Hero({ lang = 'es' }: { lang?: string }) {
-  const isEn = lang === 'en';
+export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<"all" | "matched" | "diff">("all");
 
@@ -87,15 +85,15 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
           
           {/* Eyebrow badge oficial con estilo exacto de los repos */}
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs font-mono text-neutral-300">
-            <span className="tracking-wider uppercase font-semibold text-white">Financial Operating System</span>
+            <span className="tracking-wider uppercase font-semibold text-white">Agencia Web & E-commerce</span>
             <span className="text-neutral-600">/</span>
-            <span className="text-neutral-400">{isEn ? "Private Access" : "Acceso Privado"}</span>
+            <span className="text-neutral-400">Para comercios y negocios</span>
           </div>
 
           {/* Headline animado palabra por palabra con TextReveal (de interior-main) */}
           <div className="relative">
             <TextReveal
-              text={isEn ? "A new way to manage your company's finances." : "Una nueva forma de gestionar las finanzas de tu empresa."}
+              text="Tu negocio en internet, listo para vender. Sin vueltas."
               by="word"
               stagger={0.06}
               maxDuration={1.4}
@@ -105,9 +103,7 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
 
           {/* Subtitle en escala de grises refinada */}
           <p className="text-base sm:text-lg md:text-xl text-neutral-400 font-normal leading-relaxed max-w-2xl mx-auto">
-            {isEn
-              ? "Financhx connects your financial sources, automates reconciliation rules, and centralizes accounting control in a single auditable platform."
-              : "Financhx conecta tus fuentes financieras, automatiza conciliaciones y centraliza el control contable en una sola plataforma trazable."}
+            Creamos la página web o tienda online de tu local. Antes de que pagues un peso, te armamos una muestra gratis con el nombre y las fotos de tu negocio.
           </p>
 
           {/* BOTONES INTERACTIVOS - DIRECTOS DE UILAYOUTS (btn-creative-right & btn-hover-outline) */}
@@ -117,16 +113,16 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
               href="#acceso-anticipado"
               className="group relative cursor-pointer px-7 py-3.5 w-full sm:w-auto border border-white bg-white hover:bg-neutral-200 text-black rounded-full font-semibold text-sm transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.15)] flex items-center justify-center gap-2"
             >
-              <span>{isEn ? "Request early access" : "Solicitar acceso anticipado"}</span>
+              <span>Pedir demo sin compromiso</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
 
             {/* Botón secundario */}
             <a
-              href="#reconcile"
+              href="#software-a-medida"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-white border border-white/20 hover:border-white hover:bg-white hover:text-black rounded-full transition-all duration-300"
             >
-              <span>{isEn ? "Explore Financhx Reconcile" : "Ver Financhx Reconcile"}</span>
+              <span>Ver proyectos</span>
               <ChevronRight className="w-4 h-4" />
             </a>
           </div>
@@ -135,15 +131,15 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
           <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-neutral-400 font-mono">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-neutral-200" />
-              {isEn ? "Rigorous Accounting Control" : "Control Contable Riguroso"}
+              Muestra gratis en 24 hs
             </span>
             <span className="flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5 text-neutral-200" />
-              {isEn ? "Modular B2B Architecture" : "Arquitectura Modular B2B"}
+              Trato directo por WhatsApp
             </span>
             <span className="flex items-center gap-1.5">
               <Building2 className="w-3.5 h-3.5 text-neutral-200" />
-              Enterprise Ready
+              Sin compromiso
             </span>
           </div>
         </div>
@@ -179,17 +175,17 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
                         <div className="h-4 w-px bg-white/10" />
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-mono font-semibold text-white tracking-wide">
-                            Financhx Reconcile
+                            Financhx · Tu negocio en internet
                           </span>
                           <span className="text-[10px] text-neutral-400 font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10">
-                            v0.1 · Producción
+                            Muestra de proyecto
                           </span>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white bg-white/10 border border-white/20 px-2.5 py-0.5 rounded-full">
-                          96.8% Conciliado
+                          Demo lista
                         </span>
                       </div>
                     </div>
@@ -198,10 +194,10 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
                     <TiltCardItem depth={30}>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 border-b border-white/10">
                         {[
-                          { label: "Volumen Procesado", value: "$48.25M", sub: "1.445 movimientos" },
-                          { label: "Conciliadas", value: "1.428", sub: "96.8% automatizado" },
-                          { label: "Diferencias", value: "3 partidas", sub: "Retenciones / Comisiones" },
-                          { label: "En Revisión", value: "14 ops.", sub: "Asignación asistida" },
+                          { label: "Proyectos reales", value: "5", sub: "Sitios publicados" },
+                          { label: "Tienda online", value: "24 hs", sub: "Muestra inicial" },
+                          { label: "Contacto", value: "WhatsApp", sub: "Directo con nosotros" },
+                          { label: "Diseño", value: "A medida", sub: "Para tu negocio" },
                         ].map((m) => (
                           <div key={m.label} className="p-4 bg-[#0D0D0D]">
                             <div className="text-[11px] text-neutral-400 font-mono">{m.label}</div>
@@ -228,15 +224,15 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
                             {tab === "all"
                               ? `Todas (${ledgerItems.length})`
                               : tab === "matched"
-                              ? "Conciliadas"
-                              : "Con Diferencias"}
+                              ? "Tienda online"
+                              : "Sitio web"}
                           </button>
                         ))}
                       </div>
 
                       <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-400">
                         <RefreshCw className="w-3 h-3 text-neutral-400" />
-                        <span>3 bancos + AFIP sincronizados</span>
+                        <span>Proyectos de comercios locales</span>
                       </div>
                     </div>
 
@@ -245,7 +241,7 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
                           <tr className="bg-[#0A0A0A] text-neutral-400 border-b border-white/10 font-mono">
-                            {["Movimiento Bancario", "Monto Banco", "Comprobante / Contraparte", "Monto Factura", "Estado"].map((h) => (
+                            {["Tipo de sitio", "Estado", "Proyecto / Rubro", "Qué incluye", "Disponible"].map((h) => (
                               <th key={h} className="py-2.5 px-4 font-medium text-[10px] uppercase tracking-wider">
                                 {h}
                               </th>
@@ -259,7 +255,7 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
                                 <div className="font-medium text-white text-xs">{item.tipo}</div>
                                 <div className="text-[10px] text-neutral-400 mt-0.5">{item.banco}</div>
                                 <div className="text-[9px] text-neutral-500 mt-0.5">
-                                  {item.id} · Hace {item.tiempo}
+                                  {item.id} · {item.tiempo}
                                 </div>
                               </td>
                               <td className="py-3 px-4">
@@ -268,7 +264,7 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
                               <td className="py-3 px-4">
                                 <div className="text-white font-medium text-xs">{item.comprobante}</div>
                                 <div className="text-[10px] text-neutral-400">{item.contraparte}</div>
-                                <div className="text-[9px] text-neutral-500 mt-0.5">CUIT: {item.cuit}</div>
+                                <div className="text-[9px] text-neutral-500 mt-0.5">{item.cuit}</div>
                               </td>
                               <td className="py-3 px-4">
                                 <span className="text-neutral-300">{item.montoFactura}</span>
@@ -285,7 +281,7 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
                                   ) : (
                                     <AlertTriangle className="w-3 h-3 text-neutral-300" />
                                   )}
-                                  <span>{item.estado === "matched" ? "Conciliado" : "Diferencia"}</span>
+                                  <span>{item.estado === "matched" ? "Tienda online" : "Sitio web"}</span>
                                 </div>
                                 <div className="text-[9px] text-neutral-400 mt-1 max-w-[180px] truncate">
                                   {item.detalle}
@@ -301,9 +297,9 @@ export function Hero({ lang = 'es' }: { lang?: string }) {
                     <div className="px-4 py-2.5 bg-[#0A0A0A] border-t border-white/10 flex flex-wrap items-center justify-between text-[10px] font-mono text-neutral-400 gap-2">
                       <span className="flex items-center gap-1.5 text-neutral-300">
                         <Cpu className="w-3.5 h-3.5 text-neutral-400" />
-                        Motor de normalización y matching inteligente
+                        Sitios pensados para tus clientes
                       </span>
-                      <span>Ambiente de validación activo</span>
+                      <span>Financhx · Argentina</span>
                     </div>
 
                   </div>

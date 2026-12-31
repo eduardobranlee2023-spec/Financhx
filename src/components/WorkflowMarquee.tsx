@@ -3,27 +3,27 @@
 import { LogoMarquee } from "@/components/vendor/interior/logo-marquee";
 
 const workflowItems = [
-  { id: "ingesta", label: "Ingesta de datos" },
-  { id: "normalizacion", label: "Normalización" },
-  { id: "conciliacion", label: "Conciliación" },
-  { id: "revision", label: "Revisión humana" },
-  { id: "auditoria", label: "Trazabilidad" },
-  { id: "integraciones", label: "Sistemas empresariales" },
+  { id: "consulta", label: "Nos contás de tu negocio" },
+  { id: "muestra", label: "Preparamos tu demo" },
+  { id: "diseno", label: "Diseño para tu local" },
+  { id: "publicacion", label: "Publicamos tu sitio" },
+  { id: "contacto", label: "WhatsApp directo" },
+  { id: "actualizaciones", label: "Actualizaciones" },
 ];
 
 export function WorkflowMarquee() {
   return (
     <section
-      aria-label="Etapas del flujo de trabajo de Financhx"
+      aria-label="Cómo trabajamos en Financhx"
       className="border-b border-[#292929] bg-[#050505] py-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="mb-3 text-center text-[10px] font-mono uppercase tracking-[0.18em] text-[#858585]">
-          Un flujo de trabajo, de la ingesta a la revisión
+          De la primera charla a tu negocio en internet
         </p>
         <LogoMarquee
           items={workflowItems}
-          label="Etapas del recorrido demostrativo de Financhx"
+          label="Etapas para crear tu página o tienda online"
           speed={32}
           gap={20}
           className="border-[#292929] bg-[#0D0D0D] dark:bg-[#0D0D0D]"

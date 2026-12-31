@@ -22,22 +22,22 @@ export function ImageReveal2() {
 
   const list: ImageItem[] = [
     {
-      label: 'Movimiento identificado',
-      tag: 'Coincidencia',
-      amount: '$1.250.000',
-      detail: 'Referencia alineada · ejemplo',
+      label: 'Página Web Comercial',
+      tag: 'Para tu local',
+      amount: 'Sitio web',
+      detail: 'Horarios, ubicación y WhatsApp',
     },
     {
-      label: 'Variación detectada',
-      tag: 'Diferencia',
-      amount: '$42.800',
-      detail: 'Importe ilustrativo · revisar',
+      label: 'Tienda Online',
+      tag: 'Lista para vender',
+      amount: 'Catálogo',
+      detail: 'Productos, pagos y envíos',
     },
     {
-      label: 'Revisión pendiente',
-      tag: 'Criterio humano',
-      amount: 'Sin asignar',
-      detail: 'Metadatos incompletos · ejemplo',
+      label: 'Mantenimiento',
+      tag: 'Acompañamiento',
+      amount: 'Al día',
+      detail: 'Precios y productos actualizados',
     },
   ];
 
@@ -75,7 +75,7 @@ export function ImageReveal2() {
       className="relative mx-auto w-full max-w-5xl"
     >
       <p className="mb-5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-500">
-        Explorá cada estado
+        Explorá nuestras soluciones
       </p>
       {list.map((item) => (
         <div

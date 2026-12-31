@@ -1,9 +1,9 @@
 import { TransferFundsCard } from "@/components/vendor/spectrum-ui/transfer-funds-card";
 
 const illustrativeSummary = [
-  { label: "Acreditación estimada", value: "No disponible" },
-  { label: "Costo operativo", value: "A confirmar" },
-  { label: "Importe total (ejemplo)", value: "$1.250.000", emphasized: true },
+  { label: "Medio de pago", value: "Mercado Pago" },
+  { label: "Entrega", value: "Envío o retiro" },
+  { label: "Tu tienda", value: "Lista para vender", emphasized: true },
 ];
 
 export function TransferConceptSection() {
@@ -15,33 +15,32 @@ export function TransferConceptSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_0.8fr] lg:px-8">
         <div className="max-w-xl">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#C5C5C5]">
-            Interfaz ilustrativa
+            Una tienda fácil de recorrer
           </p>
           <h2
             id="movement-concept-title"
             className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
           >
-            Una lectura ordenada de cada movimiento.
+            Tus productos, precios y formas de entrega en un mismo lugar.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#C5C5C5]">
-            Esta composición visual usa datos ficticios para mostrar cómo
-            podría presentarse un movimiento en una interfaz financiera. No
-            conecta cuentas, no inicia transferencias y no representa una
-            función operativa disponible.
+            Una tienda online ayuda a que tus clientes vean lo que ofrecés,
+            elijan cómo pagar y sepan cómo recibir su compra.
           </p>
         </div>
 
         <TransferFundsCard
-          title="Detalle del movimiento"
-          description="Vista de ejemplo · sin conexión a cuentas"
-          amountLabel="Importe ilustrativo"
-          amount="1.250.000"
-          fromLabel="Origen (ejemplo)"
-          fromAccount="Cuenta operativa ···· 1024"
-          toLabel="Destino (ejemplo)"
-          toAccount="Cuenta destino ···· 8231"
+          title="Tu tienda online"
+          description="Una vista de ejemplo para tus clientes"
+          amountLabel="Producto destacado"
+          currencySymbol=""
+          amount="Perfume importado"
+          fromLabel="Cómo recibirlo"
+          fromAccount="Envío a domicilio"
+          toLabel="Cómo pagarlo"
+          toAccount="Tarjeta o transferencia"
           summary={illustrativeSummary}
-          buttonLabel="Vista conceptual · no ejecuta movimientos"
+          buttonLabel="Tienda Online · Lista para vender"
           confirmDisabled
           className="bg-white text-neutral-950"
         />

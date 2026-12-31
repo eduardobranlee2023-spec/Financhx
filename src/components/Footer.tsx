@@ -68,8 +68,8 @@ export function Footer({ dict, lang }: FooterProps) {
             <ul className="space-y-3 text-xs">
               <li>
                 <span className="text-[#8F8F8F] block text-[10px] uppercase tracking-wider mb-0.5">{dict.contact.salesLabel}</span>
-                <a href="mailto:ventas@financhx.com" className="text-[#D0D0D0] hover:text-white transition-colors font-mono">
-                  ventas@financhx.com
+                <a href="https://wa.me/5491151382047" target="_blank" rel="noopener noreferrer" className="text-[#D0D0D0] hover:text-white transition-colors font-mono">
+                  WhatsApp: +54 9 11 5138 2047
                 </a>
               </li>
               <li>
@@ -116,7 +116,7 @@ export function Footer({ dict, lang }: FooterProps) {
                   <a href="#reconcile" className="text-[#D0D0D0] hover:text-[#E5E5E5] transition-colors flex items-center gap-1.5">
                     <span>{dict.links.reconcile}</span>
                     <span className="text-[9px] px-1.5 rounded bg-[#E5E5E5]/20 text-[#FFFFFF] font-mono">
-                      {lang === "en" ? "In Dev" : "En desarrollo"}
+                      3 pasos
                     </span>
                   </a>
                 </li>
@@ -126,12 +126,12 @@ export function Footer({ dict, lang }: FooterProps) {
                   </a>
                 </li>
                 <li>
-                  <a href="#seguridad" className="text-[#D0D0D0] hover:text-[#FFFFFF] transition-colors">
+                  <a href="#software-a-medida" className="text-[#D0D0D0] hover:text-[#FFFFFF] transition-colors">
                     {dict.links.audit}
                   </a>
                 </li>
                 <li>
-                  <a href="#demo" className="text-[#D0D0D0] hover:text-[#FFFFFF] transition-colors">
+                  <a href="#acceso-anticipado" className="text-[#D0D0D0] hover:text-[#FFFFFF] transition-colors">
                     {dict.links.demo}
                   </a>
                 </li>
@@ -173,11 +173,11 @@ export function Footer({ dict, lang }: FooterProps) {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-mono font-medium text-white">Data Fiscal</span>
-                      <span className="text-[9px] px-1 rounded bg-zinc-800 text-zinc-300 font-mono">F. 960/D</span>
+                      <span className="text-[11px] font-mono font-medium text-white">Atención directa</span>
+                      <span className="text-[9px] px-1 rounded bg-zinc-800 text-zinc-300 font-mono">WhatsApp</span>
                     </div>
                     <span className="text-[10px] text-zinc-500 block leading-tight">
-                      AFIP · República Argentina
+                      Comercios de Argentina
                     </span>
                   </div>
                 </div>
@@ -190,7 +190,7 @@ export function Footer({ dict, lang }: FooterProps) {
         {/* Legal Disclaimer & Copyright */}
         <div className="mt-12 pt-8 border-t border-[#303030]/80 text-[11px] text-[#8F8F8F] space-y-2">
           <p className="leading-relaxed">
-            <strong className="text-[#D0D0D0]">{lang === "en" ? "Institutional notice:" : "Aviso institucional:"}</strong>{" "}
+            <strong className="text-[#D0D0D0]">{lang === "en" ? "Institutional notice:" : "Aviso:"}</strong>{" "}
             {dict.disclaimer}
           </p>
 

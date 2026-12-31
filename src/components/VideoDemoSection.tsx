@@ -5,7 +5,7 @@ import { Play, Pause, Volume2, VolumeX, Maximize2 } from "lucide-react";
 import { Spotlight, SpotLightItem } from "./vendor/cursify/spotlight";
 import { GapPattern } from "./vendor/ui-layouts/gap-pattern";
 
-export function VideoDemoSection({ lang = 'es' }: { lang?: string }) {
+export function VideoDemoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -44,16 +44,16 @@ export function VideoDemoSection({ lang = 'es' }: { lang?: string }) {
         {/* Cabecera de la sección */}
         <div className="max-w-2xl mx-auto text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs font-mono text-neutral-300 mb-4">
-            <span className="tracking-wider uppercase font-semibold text-white">RECORRIDO EN VIDEO</span>
+            <span className="tracking-wider uppercase font-semibold text-white">TU NEGOCIO, EN INTERNET</span>
             <span className="text-neutral-600">/</span>
             <span className="text-neutral-400">1 minuto</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-            Descubre Financhx en acción.
+            Una web que muestra lo mejor de tu negocio.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Una visión clara de cómo automatizamos la conciliación contable y unificamos el control de cada movimiento.
+            Mostrá tus productos, horarios y ubicación con una página simple de usar desde el celular.
           </p>
         </div>
 
@@ -110,7 +110,7 @@ export function VideoDemoSection({ lang = 'es' }: { lang?: string }) {
                     >
                       {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                     </button>
-                    <span className="text-xs font-mono text-neutral-400">Financhx Demo Oficial</span>
+                    <span className="text-xs font-mono text-neutral-400">Financhx · Muestra de trabajo</span>
                   </div>
 
                   <button

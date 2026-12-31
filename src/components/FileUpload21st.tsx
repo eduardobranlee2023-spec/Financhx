@@ -15,7 +15,7 @@ export interface UploadedFileItem {
   id: string;
   name: string;
   size: string;
-  sourceType: "banco" | "facturas";
+  sourceType: "productos" | "local";
   status: "listo" | "procesando";
 }
 
@@ -46,16 +46,16 @@ export function FileUpload21st({
   const [files, setFiles] = useState<UploadedFileItem[]>([
     {
       id: "demo-1",
-      name: "Extracto_Galicia_CC_Octubre_2026.xlsx",
+      name: "Lista_de_productos_2026.xlsx",
       size: "248 KB",
-      sourceType: "banco",
+      sourceType: "productos",
       status: "listo",
     },
     {
       id: "demo-2",
-      name: "Comprobantes_Emitidos_AFIP_Oct2026.csv",
+      name: "Fotos_y_datos_del_local.pdf",
       size: "512 KB",
-      sourceType: "facturas",
+      sourceType: "local",
       status: "listo",
     },
   ]);
@@ -83,7 +83,7 @@ export function FileUpload21st({
           id: `${f.name}-${Date.now()}`,
           name: f.name,
           size: `${Math.round(f.size / 1024)} KB`,
-          sourceType: f.name.toLowerCase().includes("banco") ? "banco" : "facturas",
+          sourceType: /producto|precio|catalogo/i.test(f.name) ? "productos" : "local",
           status: "listo",
         })
       );
@@ -129,9 +129,9 @@ export function FileUpload21st({
                 id: `${f.name}-${Date.now()}`,
                 name: f.name,
                 size: `${Math.round(f.size / 1024)} KB`,
-                sourceType: f.name.toLowerCase().includes("banco")
-                  ? "banco"
-                  : "facturas",
+                sourceType: /producto|precio|catalogo/i.test(f.name)
+                  ? "productos"
+                  : "local",
                 status: "listo",
               }));
               setFiles((prev) => [...prev, ...newItems]);
@@ -192,11 +192,11 @@ export function FileUpload21st({
         <div className="space-y-1">
           <p className="text-xs sm:text-sm font-semibold text-[#FFFFFF]">
             {isDragging
-              ? "Soltá los extractos o facturas aquí"
-              : "Arrastrá extractos bancarios o registros de facturación"}
+              ? "Soltá acá los archivos de tu negocio"
+              : "Material para armar tu muestra"}
           </p>
           <p className="text-[11px] font-mono text-[#D0D0D0]">
-            Soporta formatos <span className="text-[#E5E5E5]">.XLSX</span>,{" "}
+            Soporta archivos <span className="text-[#E5E5E5]">.XLSX</span>,{" "}
             <span className="text-[#E5E5E5]">.CSV</span> y{" "}
             <span className="text-[#E5E5E5]">.PDF</span> (o clic para explorar)
           </p>
@@ -205,7 +205,7 @@ export function FileUpload21st({
         {/* 21st.dev Component Attribution & status badge */}
         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#101010] border border-[#303030] text-[10px] font-mono text-[#8F8F8F]">
           <Sparkles className="w-3 h-3 text-[#E5E5E5]" />
-          <span>Superficie de Carga con Detección Automática de Esquema</span>
+          <span>La carga es ilustrativa; mandanos tus fotos por WhatsApp</span>
         </div>
       </div>
 
@@ -213,9 +213,9 @@ export function FileUpload21st({
       {files.length > 0 && (
         <div className="mt-3 space-y-2">
           <div className="flex items-center justify-between text-[11px] font-mono text-[#D0D0D0] px-1">
-            <span>Archivos listos para conciliar ({files.length}):</span>
+            <span>Material de ejemplo para tu muestra ({files.length}):</span>
             <span className="text-[#10B981] flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3" /> Fuentes validadas
+              <CheckCircle2 className="w-3 h-3" /> Material listo
             </span>
           </div>
 
@@ -227,7 +227,7 @@ export function FileUpload21st({
               >
                 <div className="flex items-center gap-2.5 truncate mr-2">
                   <div className="w-7 h-7 rounded-lg bg-[#1B1B1B] flex items-center justify-center shrink-0">
-                    {item.sourceType === "banco" ? (
+                    {item.sourceType === "productos" ? (
                       <FileSpreadsheet className="w-4 h-4 text-[#E5E5E5]" />
                     ) : (
                       <FileText className="w-4 h-4 text-[#10B981]" />
@@ -238,7 +238,7 @@ export function FileUpload21st({
                       {item.name}
                     </div>
                     <div className="text-[10px] text-[#8F8F8F]">
-                      {item.size} · {item.sourceType === "banco" ? "Banco" : "Facturación"}
+                      {item.size} · {item.sourceType === "productos" ? "Productos" : "Información del local"}
                     </div>
                   </div>
                 </div>

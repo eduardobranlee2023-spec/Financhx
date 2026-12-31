@@ -12,24 +12,22 @@ export function UILayoutsMotionSection() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#858585]">
-              UI Layouts · interacción por cursor
+              Una muestra de nuestros trabajos
             </p>
             <h2
               id="sample-states-title"
               className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
             >
-              El contexto aparece al acercarte.
+              Lo importante de tu negocio, a simple vista.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#A3A3A3]">
-              Explorá estados ficticios y sus detalles. En pantallas táctiles,
-              las filas siguen siendo legibles sin depender del efecto.
+              Cada proyecto se adapta al rubro y a lo que necesitan sus clientes. Mirá algunos ejemplos.
             </p>
           </div>
           <ImageReveal2 />
         </div>
         <p className="mx-auto mt-8 max-w-7xl text-[10px] leading-relaxed text-[#737373]">
-          Ejemplos visuales con importes inventados; no son información de
-          clientes ni una funcionalidad financiera activa.
+          Ejemplos de páginas y tiendas online para negocios locales.
         </p>
       </section>
     </>

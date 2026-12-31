@@ -6,96 +6,100 @@ import {
   type SortableColumn,
 } from "@/components/vendor/interior/sortable-table";
 
-type SampleTransaction = {
+type SampleProject = {
   id: string;
-  reference: string;
-  source: string;
-  amount: number;
-  status: string;
+  name: string;
+  category: string;
+  type: string;
+  url: string;
 };
 
-const rows: SampleTransaction[] = [
+const rows: SampleProject[] = [
   {
-    id: "REC-8041",
-    reference: "Transferencia recibida",
-    source: "Banco Galicia",
-    amount: 4850000,
-    status: "Coincidencia",
+    id: "WEB-01",
+    name: "Barbería & Perfumería Árabe",
+    category: "Comercio local",
+    type: "Tienda online y web",
+    url: "https://arabianperfumes-arg.vercel.app/",
   },
   {
-    id: "REC-8042",
-    reference: "Cobro con retención",
-    source: "Banco Santander",
-    amount: 1212500,
-    status: "Diferencia",
+    id: "WEB-02",
+    name: "MorShop",
+    category: "Comercio",
+    type: "Tienda online",
+    url: "https://morshop.vercel.app/",
   },
   {
-    id: "REC-8043",
-    reference: "Débito a proveedor",
-    source: "BBVA",
-    amount: 892400,
-    status: "Coincidencia",
+    id: "WEB-03",
+    name: "My Librería",
+    category: "Librería",
+    type: "Sitio web",
+    url: "https://my-libreria.vercel.app/",
   },
   {
-    id: "REC-8044",
-    reference: "Transferencia sin identificar",
-    source: "Banco Galicia",
-    amount: 340000,
-    status: "Revisión",
+    id: "WEB-04",
+    name: "SR Eventos",
+    category: "Eventos",
+    type: "Sitio web",
+    url: "https://sr-eventos.vercel.app/",
+  },
+  {
+    id: "WEB-05",
+    name: "Invitaciones Digitales",
+    category: "Eventos",
+    type: "Sitio web",
+    url: "https://invitacion-xv-tatiana.vercel.app/",
   },
 ];
 
-const formatAmount = (amount: number) =>
-  new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  }).format(amount);
-
 export function TransactionTableDemo() {
-  const columns = useMemo<SortableColumn<SampleTransaction>[]>(
+  const columns = useMemo<SortableColumn<SampleProject>[]>(
     () => [
       {
-        id: "reference",
-        header: "Movimiento",
+        id: "name",
+        header: "Proyecto",
         width: "minmax(190px, 2fr)",
-        value: (row) => row.reference,
+        value: (row) => row.name,
         cell: (row) => (
           <span className="block truncate text-[12px] text-white">
-            {row.reference}
+            {row.name}
           </span>
         ),
       },
       {
-        id: "source",
-        header: "Origen",
-        value: (row) => row.source,
+        id: "category",
+        header: "Rubro",
+        value: (row) => row.category,
         cell: (row) => (
           <span className="block truncate text-[12px] text-[#C5C5C5]">
-            {row.source}
+            {row.category}
           </span>
         ),
       },
       {
-        id: "amount",
-        header: "Importe",
+        id: "type",
+        header: "Tipo de proyecto",
         align: "end",
-        numeric: true,
-        value: (row) => row.amount,
+        value: (row) => row.type,
         cell: (row) => (
           <span className="block truncate text-right font-mono text-[12px] text-white">
-            {formatAmount(row.amount)}
+            {row.type}
           </span>
         ),
       },
       {
-        id: "status",
-        header: "Estado",
-        value: (row) => row.status,
+        id: "url",
+        header: "Sitio",
+        value: (row) => row.url,
         cell: (row) => (
-          <span className="block truncate text-[12px] text-[#C5C5C5]">
-            {row.status}
-          </span>
+          <a
+            href={row.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block truncate text-[12px] text-[#C5C5C5]"
+          >
+            Ver sitio
+          </a>
         ),
       },
     ],
@@ -104,31 +108,30 @@ export function TransactionTableDemo() {
 
   return (
     <section
-      aria-labelledby="sample-transactions-title"
+      aria-labelledby="sample-projects-title"
       className="mt-12 overflow-hidden rounded-2xl border border-[#292929] bg-[#0A0A0A] p-5 sm:p-7"
     >
       <div className="mb-5">
         <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#A0A0A0]">
-          Recorrido de interfaz · datos ilustrativos
+          Proyectos reales · enlaces directos
         </p>
         <h3
-          id="sample-transactions-title"
+          id="sample-projects-title"
           className="mt-2 text-lg font-semibold text-white sm:text-xl"
         >
-          Ordená los movimientos para revisar el lote.
+          Conocé algunos de nuestros trabajos.
         </h3>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#C5C5C5]">
-          Seleccioná un encabezado para ordenar esta muestra. No se cargan ni
-          procesan extractos reales.
+          Sitios web y tiendas online para negocios y comercios.
         </p>
       </div>
       <SortableTable
         rows={rows}
         columns={columns}
         getRowId={(row) => row.id}
-        getRowLabel={(row) => row.reference}
-        label="Movimientos ilustrativos de conciliación"
-        defaultSort={{ columnId: "reference", direction: "asc" }}
+        getRowLabel={(row) => row.name}
+        label="Proyectos de Financhx"
+        defaultSort={{ columnId: "name", direction: "asc" }}
         rowHeight={48}
         markable
         className="border-[#303030] bg-[#0D0D0D] dark:bg-[#0D0D0D]"

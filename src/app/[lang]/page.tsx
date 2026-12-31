@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionaryByLocale, hasLocale } from "@/dictionaries/dictionaries";
 import { Navbar } from "@/components/Navbar";
@@ -21,6 +22,23 @@ export function generateStaticParams() {
   return [{ lang: "es" }, { lang: "en" }];
 }
 
+export const metadata: Metadata = {
+  title: "Financhx — Páginas web y tiendas online para comercios",
+  description:
+    "Creamos páginas web y tiendas online para negocios locales de Argentina. Pedí una muestra gratis, sin compromiso y sin vueltas.",
+  openGraph: {
+    title: "Financhx — Páginas web y tiendas online para comercios",
+    description:
+      "Creamos páginas web y tiendas online para negocios locales de Argentina. Pedí una muestra gratis, sin compromiso y sin vueltas.",
+    locale: "es_AR",
+  },
+  twitter: {
+    title: "Financhx — Páginas web y tiendas online para comercios",
+    description:
+      "Creamos páginas web y tiendas online para negocios locales de Argentina. Pedí una muestra gratis, sin compromiso y sin vueltas.",
+  },
+};
+
 export default async function HomePage({
   params,
 }: {
@@ -29,27 +47,27 @@ export default async function HomePage({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const dict = await getDictionaryByLocale(lang);
+  const dict = await getDictionaryByLocale("es");
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white/20 selection:text-white">
-      <Navbar dict={dict.navbar} lang={lang} />
+      <Navbar dict={dict.navbar} lang="es" />
       <main>
-        <Hero lang={lang} />
-        <StatsBanner lang={lang} />
+        <Hero />
+        <StatsBanner />
         <WorkflowMarquee />
-        <ProblemSection lang={lang} />
-        <VideoDemoSection lang={lang} />
-        <PlatformModules lang={lang} />
+        <ProblemSection />
+        <VideoDemoSection />
+        <PlatformModules />
         <ReconcileDemo />
         <MotionLabSection />
         <UILayoutsMotionSection />
         <TransferConceptSection />
-        <CustomSoftwareSection lang={lang} />
-        <FAQSection lang={lang} />
-        <EarlyAccessForm dict={dict.earlyAccess} lang={lang} />
+        <CustomSoftwareSection />
+        <FAQSection />
+        <EarlyAccessForm dict={dict.earlyAccess} />
       </main>
-      <Footer dict={dict.footer} lang={lang} />
+      <Footer dict={dict.footer} lang="es" />
     </div>
   );
 }

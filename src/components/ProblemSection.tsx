@@ -4,40 +4,40 @@ import React, { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import {
   Network, FileSpreadsheet, SearchX, History, RotateCcw,
-  AlertCircle, ArrowRight, ShieldAlert
+  AlertCircle, ShieldAlert
 } from "lucide-react";
 import { RobotFloat } from "./RobotFloat";
 
 const problems = [
   {
     id: "01", icon: Network,
-    title: "Fuentes financieras dispersas",
-    description: "Bancos, billeteras corporativas, pasarelas de pago y sistemas de facturación operan de manera aislada. Los equipos descargan extractos manualmente cada mes.",
-    consequence: "Sin fuente unificada de verdad financiera.",
+    title: "Depender solo de quien pasa por la puerta",
+    description: "Sin presencia en Google ni web propia, perdés clientes que buscan un negocio como el tuyo en tu zona.",
+    consequence: "Tu local no aparece cuando te están buscando.",
   },
   {
     id: "02", icon: FileSpreadsheet,
-    title: "Conciliaciones manuales en planillas",
-    description: "La dependencia de hojas de cálculo con macros frágiles genera cuellos de botella y error humano exponencial. Cientos de horas al mes perdidas.",
-    consequence: "Operaciones de bajo valor consumen equipos calificados.",
+    title: "Perder ventas por responder tarde en redes",
+    description: "Pasar precios y fotos uno por uno por mensaje te frena las ventas y te saca tiempo para atender.",
+    consequence: "Tus clientes esperan una respuesta para comprar.",
   },
   {
     id: "03", icon: SearchX,
-    title: "Errores y desfasajes difíciles de detectar",
-    description: "Comisiones bancarias, retenciones IIBB o cobros duplicados pasan inadvertidos hasta el cierre de balance, cuando el daño ya es difícil de revertir.",
-    consequence: "Inconsistencias que impactan directamente la rentabilidad.",
+    title: "Páginas lentas o difíciles de usar en el celular",
+    description: "La mayoría de tus clientes entra desde el teléfono. Si tu web no carga rápido o se entiende poco, se va.",
+    consequence: "Una mala primera impresión te cuesta consultas.",
   },
   {
     id: "04", icon: History,
-    title: "Trazabilidad y auditoría inexistente",
-    description: "Reconstruir quién autorizó una imputación, qué comprobante la respaldó o en qué fecha ocurrió requiere largas cadenas de mails y archivos desactualizados.",
-    consequence: "Imposible superar auditorías sin fricción y demora.",
+    title: "Agencias caras que hablan en difícil",
+    description: "Presupuestos impagables y palabras raras no resuelven lo que tu local necesita hoy.",
+    consequence: "Necesitás soluciones claras y precios sin vueltas.",
   },
   {
     id: "05", icon: RotateCcw,
-    title: "Procesos repetitivos que desgastan",
-    description: "Equipos contables calificados dedican la mayor parte de su jornada a tareas mecánicas de copiado y comparación en lugar de análisis estratégico.",
-    consequence: "Desgaste del equipo y postergación financiera crónica.",
+    title: "Falta de tiempo para actualizar precios y productos",
+    description: "Necesitás alguien que mantenga tu web al día mientras vos atendés tu negocio.",
+    consequence: "Tu página también necesita estar actualizada.",
   },
 ];
 
@@ -78,33 +78,33 @@ function AIExplanationCard() {
   return (
     <div className="bg-gradient-to-br from-[#0D0D0D] to-[#111111] rounded-2xl p-6 border border-[#292929] shadow-[0_0_30px_rgba(255,255,255,0.08)]">
       <div className="text-[10px] font-mono text-[#E5E5E5] font-semibold uppercase tracking-wider mb-3">
-        La IA de Financhx
+        Un equipo que te acompaña
       </div>
       <h3 className="text-xl font-bold text-[#FFFFFF] mb-3 leading-snug">
-        Tu asistente operativo financiero 24/7.
+        Una web pensada para hacer crecer tu negocio.
       </h3>
       <p className="text-sm text-[#C5C5C5] leading-relaxed mb-4">
-        Financhx Reconcile usa IA para detectar automáticamente coincidencias entre movimientos bancarios y facturas, identificar diferencias y retenciones, y mantener una trazabilidad completa de cada operación.
+        Armamos una muestra con el nombre y las fotos de tu negocio. Si te gusta, dejamos tu página o tienda online lista y nos ocupamos de mantenerla al día.
       </p>
       <div className="space-y-2 text-xs text-[#858585] font-mono">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-          <span>96.8% de conciliación automática</span>
+          <span>Una muestra gratis en 24 hs</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-          <span>Detección instantánea de diferencias</span>
+          <span>Trato directo por WhatsApp</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-          <span>Trazabilidad audit-ready</span>
+          <span>Ayuda para actualizar tu sitio</span>
         </div>
       </div>
     </div>
   );
 }
 
-export function ProblemSection({ lang = 'es' }: { lang?: string }) {
+export function ProblemSection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.1 });
 
@@ -121,13 +121,13 @@ export function ProblemSection({ lang = 'es' }: { lang?: string }) {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D0D0D] border border-[#292929] text-xs font-mono text-[#C5C5C5] mb-5">
             <ShieldAlert className="w-3.5 h-3.5 text-[#F59E0B]" />
-            <span>EL DIAGNÓSTICO OPERATIVO</span>
+            <span>LO QUE LE PASA A MUCHOS COMERCIOS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight leading-tight">
-            El desafío del control financiero<br className="hidden sm:block" /> en empresas en crecimiento.
+            Tener presencia online no debería ser complicado.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#C5C5C5] leading-relaxed">
-            A medida que las operaciones crecen, la gestión financiera se convierte en un laberinto de comprobantes y extractos que nunca fueron diseñados para comunicarse entre sí.
+            A muchos negocios les cuesta mostrarse en internet, responder consultas y mantener sus precios al día. Te ayudamos con una solución simple y hecha para tu local.
           </p>
         </motion.div>
 

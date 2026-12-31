@@ -25,16 +25,16 @@ import {
 } from "@/components/vendor/interior/wizard-steps";
 
 const taskSteps = [
-  { id: "ingest", label: "Archivo de ejemplo identificado", meta: "00:02" },
-  { id: "normalize", label: "Referencias normalizadas", meta: "00:04" },
-  { id: "review", label: "Revisión de diferencias", meta: "En curso" },
-  { id: "approval", label: "Validación humana", meta: "Pendiente" },
+  { id: "ingest", label: "Nos contás de tu negocio", meta: "Paso 1" },
+  { id: "normalize", label: "Preparamos tu muestra", meta: "Paso 2" },
+  { id: "review", label: "La revisás con nosotros", meta: "En curso" },
+  { id: "approval", label: "Publicamos tu sitio", meta: "Paso 3" },
 ];
 
 const sampleActivity: Activity = {
   id: "sample-review",
-  title: "Revisión del lote",
-  detail: "3 movimientos · datos de muestra",
+  title: "Armado de tu página",
+  detail: "Una muestra con tu marca",
   progress: 0.62,
   phase: "running",
 };
@@ -42,26 +42,24 @@ const sampleActivity: Activity = {
 const wizardSteps: WizardStep[] = [
   {
     id: "source",
-    label: "Origen",
+    label: "Tu negocio",
     content: (
       <div>
-        <p className="font-medium">01 / Fuente ilustrativa</p>
+        <p className="font-medium">01 / Nos contás</p>
         <p className="mt-2 text-stone-500 dark:text-stone-400">
-          La maqueta muestra cómo podría identificarse un origen de datos, sin
-          conectarse a una entidad.
+          Nos compartís el nombre de tu local, a qué te dedicás y algunas fotos.
         </p>
       </div>
     ),
   },
   {
     id: "match",
-    label: "Coincidencia",
+    label: "Tu muestra",
     content: (
       <div>
-        <p className="font-medium">02 / Lectura del movimiento</p>
+        <p className="font-medium">02 / La preparamos</p>
         <p className="mt-2 text-stone-500 dark:text-stone-400">
-          Una referencia y un importe de ejemplo se presentan juntos para
-          facilitar su revisión visual.
+          En 24 horas te mandamos un enlace privado para que veas cómo quedaría.
         </p>
       </div>
     ),
@@ -71,10 +69,9 @@ const wizardSteps: WizardStep[] = [
     label: "Revisión",
     content: (
       <div>
-        <p className="font-medium">03 / Revisión humana</p>
+        <p className="font-medium">03 / La publicamos</p>
         <p className="mt-2 text-stone-500 dark:text-stone-400">
-          Los casos ambiguos se ilustran como pendientes de revisión, no como
-          decisiones automáticas.
+          Si te gusta, dejamos tu página o tienda online lista para recibir consultas.
         </p>
       </div>
     ),
@@ -99,23 +96,21 @@ export function MotionLabSection() {
         <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_0.55fr] lg:items-end">
           <div className="max-w-3xl">
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#C5C5C5]">
-              Centro de operaciones · prototipo visual
+              Un camino simple, paso a paso
             </p>
             <h2
               id="motion-lab-title"
               className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl"
             >
               <TextReveal
-                text="Cada movimiento, con contexto."
+                text="Tu negocio, listo para mostrarse."
                 className="!text-white"
                 maxDuration={1.2}
               />
             </h2>
           </div>
           <p className="max-w-lg text-sm leading-relaxed text-[#A3A3A3] lg:justify-self-end">
-            Una muestra de patrones de interfaz: estados, revisión y microdetalles
-            en movimiento. Todo el contenido de este bloque es ficticio y no
-            representa un proceso financiero activo.
+            Te acompañamos desde la primera charla hasta que tu web esté online. Sin vueltas ni palabras difíciles.
           </p>
         </div>
 
@@ -124,34 +119,34 @@ export function MotionLabSection() {
             <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#858585]">
-                  Lote de demostración
+                  Tu proyecto
                 </p>
                 <h3 className="mt-2 text-xl font-medium text-white">
-                  Revisión de movimientos
+                  De la idea a tu web
                 </h3>
               </div>
               <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] text-[#C5C5C5]">
-                Datos ilustrativos
+                Demo sin compromiso
               </span>
             </div>
 
             <div className="grid gap-7 md:grid-cols-[0.9fr_1.1fr]">
               <div className="space-y-4">
                 <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#858585]">
-                  Actividad de ejemplo
+                  Así avanzamos
                 </p>
                 <LiveActivity
-                  label="Actividad ilustrativa"
+                  label="Proceso de muestra"
                   activity={sampleActivity}
                   className="justify-start"
                 />
                 <p className="pt-2 text-xs font-mono uppercase tracking-[0.12em] text-[#858585]">
-                  Secuencia ilustrativa
+                  Pasos para publicar
                 </p>
                 <TaskSteps
                   steps={taskSteps}
                   current={2}
-                  label="Etapas ficticias de revisión"
+                  label="Pasos para tener tu web online"
                 />
               </div>
 
@@ -159,10 +154,10 @@ export function MotionLabSection() {
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-medium text-white">
-                      Interacciones de muestra
+                      Novedades de tu página
                     </p>
                     <p className="mt-1 text-xs text-[#858585]">
-                      Sin datos conectados
+                      Todo en un solo lugar
                     </p>
                   </div>
                   <NotificationBell
@@ -175,23 +170,23 @@ export function MotionLabSection() {
 
                 <div className="space-y-3">
                   <TaskCheckbox
-                    label="Referencia identificada"
-                    description="Etiqueta de demostración"
+                    label="Productos cargados"
+                    description="Tu catálogo, listo para mostrar"
                     defaultChecked
                   />
                   <TaskCheckbox
-                    label="Diferencia para revisar"
-                    description="La selección solo cambia esta interfaz"
+                    label="WhatsApp conectado"
+                    description="Tus clientes pueden escribirte"
                   />
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
                   <div>
                     <p className="text-xs text-[#C5C5C5]">
-                      Filas visibles de ejemplo
+                      Productos visibles
                     </p>
                     <p className="mt-1 text-[10px] text-[#737373]">
-                      No modifica ni procesa datos
+                      Ajustá la cantidad para ver la muestra
                     </p>
                   </div>
                   <QuantityStepper
@@ -209,14 +204,13 @@ export function MotionLabSection() {
           <article className="flex flex-col items-center justify-center gap-6 rounded-3xl border border-[#292929] bg-white p-6 text-center text-neutral-950 sm:p-8 lg:col-span-5">
             <div className="max-w-sm">
               <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-500">
-                Estado expandible
+                Un detalle útil
               </p>
               <h3 className="mt-2 text-xl font-medium">
-                Un detalle que se despliega cuando hace falta.
+                Una página clara desde cualquier celular.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                Una isla dinámica convierte una señal compacta en contexto
-                ampliado, sin salir de la vista.
+                Tus clientes encuentran rápido lo que buscan y cómo contactarte.
               </p>
             </div>
 
@@ -234,7 +228,7 @@ export function MotionLabSection() {
               compact={
                 <>
                   <span className="size-1.5 rounded-full bg-white" />
-                  <span>Financhx · vista conceptual</span>
+                  <span>Financhx · tu negocio online</span>
                 </>
               }
               className="bg-neutral-950 text-white dark:bg-neutral-950 dark:text-white"
@@ -242,13 +236,13 @@ export function MotionLabSection() {
               <DynamicIslandView id="details" className="min-w-[220px]">
                 <div className="text-left">
                   <p className="text-[10px] uppercase tracking-[0.14em] text-neutral-400">
-                    Estado de la experiencia
+                    Información del negocio
                   </p>
                   <p className="mt-1 text-sm font-medium">
-                    Recorrido ilustrativo
+                    Todo a mano
                   </p>
                   <p className="mt-1 text-xs text-neutral-400">
-                    Sin conexiones ni operaciones reales
+                    Horarios, ubicación y contacto
                   </p>
                 </div>
               </DynamicIslandView>
@@ -259,10 +253,10 @@ export function MotionLabSection() {
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           <article className="rounded-3xl border border-[#292929] bg-[#101010] p-5 sm:p-6">
             <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#858585]">
-              Recorrido interactivo
+              Tres pasos simples
             </p>
             <h3 className="mb-5 mt-2 text-lg font-medium text-white">
-              Del origen a la revisión
+              De la charla a tu página
             </h3>
             <WizardSteps
               steps={wizardSteps}
@@ -273,12 +267,12 @@ export function MotionLabSection() {
                 setWizardComplete(false);
               }}
               onComplete={() => setWizardComplete(true)}
-              label="Recorrido ilustrativo del producto"
+              label="Pasos para preparar y publicar tu página"
               backLabel="Atrás"
               nextLabel="Siguiente"
               finishLabel="Completar recorrido"
-              completeLabel="Recorrido de interfaz completo"
-              completeHint="Podés volver a explorar cada etapa"
+              completeLabel="Ya conocés los pasos"
+              completeHint="Podés volver a verlos cuando quieras"
               className="[&_button]:cursor-pointer"
             />
           </article>
@@ -287,10 +281,10 @@ export function MotionLabSection() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#858585]">
-                  Cambio de estado
+                  Una muestra para vos
                 </p>
                 <h3 className="mt-2 text-lg font-medium text-white">
-                  Carga y resultado
+                  Así puede quedar
                 </h3>
               </div>
               <button
@@ -299,14 +293,14 @@ export function MotionLabSection() {
                 onClick={() => setLoadingPreview((loading) => !loading)}
                 className="rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-[#E5E5E5] transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                {loadingPreview ? "Ver resultado" : "Ver skeleton"}
+                {loadingPreview ? "Ver la muestra" : "Ver preparación"}
               </button>
             </div>
 
             <div className="mt-5 rounded-2xl border border-white/10 bg-[#080808] p-4">
               <SkeletonSwap
                 ready={!loadingPreview}
-                label="Vista demostrativa de movimientos"
+                label="Muestra de página web"
                 lines={3}
                 lineHeight={24}
                 reserve={88}
@@ -314,13 +308,13 @@ export function MotionLabSection() {
               >
                 <div className="flex h-[88px] flex-col justify-center">
                   <p className="text-sm font-medium text-white">
-                    Resumen ilustrativo
+                    Tu negocio, presentado online
                   </p>
                   <p className="mt-1 text-xs text-[#A3A3A3]">
-                    3 filas · 1 pendiente de revisión
+                    Horarios · ubicación · WhatsApp
                   </p>
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
-                    Información ficticia
+                    Ejemplo de contenido
                   </p>
                 </div>
               </SkeletonSwap>
@@ -329,26 +323,26 @@ export function MotionLabSection() {
 
           <article className="rounded-3xl border border-[#292929] bg-[#101010] p-5 sm:p-6">
             <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#858585]">
-              Confirmación visual
+              Un trato directo
             </p>
             <h3 className="mt-2 text-lg font-medium text-white">
-              Notificaciones sin ruido
+              Hablamos por WhatsApp
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
-              Dispará un aviso de muestra y observá cómo entra y sale de la pila.
+              Escribinos, contanos qué necesitás y te ayudamos a dar el próximo paso.
             </p>
             <button
               type="button"
               onClick={() =>
                 toastStack.showToast({
-                  title: "Vista de ejemplo actualizada",
-                  description: "La interacción ocurre solo en esta página.",
+                  title: "Gracias por escribirnos",
+                  description: "Te preparamos una muestra para tu negocio.",
                   status: "info",
                 })
               }
               className="mt-4 rounded-full bg-white px-4 py-2 text-xs font-medium text-neutral-950 transition-colors hover:bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Mostrar aviso de ejemplo
+              Pedir mi demo
             </button>
             <AnimatedToastStack
               toasts={toastStack.toasts}

@@ -48,19 +48,18 @@ export function StickyHeroScroll() {
         />
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-500">
-            Una operación, muchas fuentes
+            Una idea, muchas posibilidades
           </p>
           <h2 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-            De los datos dispersos
-            <br className="hidden sm:block" /> a una lectura común.
+            De tu local
+            <br className="hidden sm:block" /> a todo internet.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-600 sm:text-lg">
-            Deslizá para recorrer el concepto de conciliación. Este recorrido
-            visual es ilustrativo; no conecta cuentas ni procesa transacciones.
+            Deslizá para conocer una forma simple de mostrar tu negocio y llegar a más clientes.
           </p>
           <div className="mt-10 inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-4 py-2 text-xs text-neutral-600">
             <span className="size-1.5 rounded-full bg-neutral-900" />
-            Extracto · Facturación · Referencias
+            Página web · Tienda online · WhatsApp
           </div>
         </div>
       </motion.section>
@@ -76,16 +75,15 @@ export function StickyHeroScroll() {
         <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-500">
-              Una vista, más contexto
+              Tu negocio, bien presentado
             </p>
             <h3 className="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl">
-              Encontrar la diferencia.
+              Mostrá lo que hacés.
               <br />
-              Entender el porqué.
+              Llegá a más clientes.
             </h3>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-400">
-              La interfaz agrupa movimientos, coincidencias y casos para revisar
-              en una misma lectura, con espacio para el criterio humano.
+              Compartí tus productos, horarios y ubicación en una página simple, rápida y pensada para el celular.
             </p>
           </div>
 
@@ -93,7 +91,7 @@ export function StickyHeroScroll() {
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:col-span-2">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-sm text-neutral-300">
-                  Lote de conciliación
+                  Tu local en internet
                 </span>
                 <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-wide text-neutral-400">
                   Ejemplo
@@ -101,9 +99,9 @@ export function StickyHeroScroll() {
               </div>
               <div className="mt-6 grid grid-cols-3 gap-3">
                 {[
-                  ["1445", "Movimientos"],
-                  ["17", "Para revisar"],
-                  ["3", "Diferencias"],
+                  ["24", "Hs para tu muestra"],
+                  ["3", "Soluciones"],
+                  ["1", "Contacto directo"],
                 ].map(([value, label]) => (
                   <div
                     key={label}
@@ -121,8 +119,8 @@ export function StickyHeroScroll() {
             </div>
 
             {[
-              ["01", "Coincidencia", "Referencia e importe alineados"],
-              ["02", "Diferencia", "Variación lista para revisar"],
+              ["01", "Página web", "Tu información clara y ordenada"],
+              ["02", "Tienda online", "Productos y pagos en un mismo lugar"],
             ].map(([number, title, detail]) => (
               <div
                 key={number}
@@ -138,8 +136,7 @@ export function StickyHeroScroll() {
               </div>
             ))}
             <p className="text-[10px] leading-relaxed text-neutral-600 sm:col-span-2">
-              Cifras ficticias para mostrar la composición de una interfaz. No
-              representan datos de clientes ni desempeño del producto.
+              Cada negocio es distinto. Por eso preparamos una muestra con el nombre y las fotos de tu local.
             </p>
           </div>
         </div>

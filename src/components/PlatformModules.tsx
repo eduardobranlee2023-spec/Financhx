@@ -9,22 +9,22 @@ import {
 import { FinanchxLogo } from "./FinanchxLogo";
 
 const pipelineSteps = [
-  { num: "1", title: "Ingesta Multi-Origen", desc: "Conexión a extractos bancarios (XLSX, CSV, PDF) y comprobantes AFIP.", status: "completado", statusColor: "text-[#22D3A5]" },
-  { num: "2", title: "Normalización de CUITs y Conceptos", desc: "Estandarización de referencias bancarias, alícuotas y fechas operativas.", status: "completado", statusColor: "text-[#22D3A5]" },
-  { num: "3", title: "Motor de Emparejamiento Inteligente", desc: "Cruce automático de partidas por CUIT, número de factura e importes.", status: "activo", statusColor: "text-[#E5E5E5]" },
-  { num: "4", title: "Supervisión y Pista de Auditoría", desc: "Revisión humana en casos ambiguos. Registro inmutable para auditoría.", status: "supervisado", statusColor: "text-[#F59E0B]" },
+  { num: "1", title: "Nos contás qué necesitás", desc: "Nos compartís el nombre de tu local, el rubro y algunas fotos.", status: "listo", statusColor: "text-[#22D3A5]" },
+  { num: "2", title: "Preparamos tu muestra", desc: "Armamos una primera versión para que la veas desde el celular.", status: "listo", statusColor: "text-[#22D3A5]" },
+  { num: "3", title: "La publicamos", desc: "Si te gusta, la dejamos online y conectamos tus medios de contacto.", status: "activo", statusColor: "text-[#E5E5E5]" },
+  { num: "4", title: "Publicación y acompañamiento", desc: "Revisamos la muestra con vos y te ayudamos a mantener el sitio al día.", status: "listo", statusColor: "text-[#F59E0B]" },
 ];
 
 const reconcileFeatures = [
-  "Importación de extractos y facturas",
-  "Normalización de movimientos",
-  "Emparejamiento por CUIT y referencia",
-  "Detección de diferencias (IIBB/Comisiones)",
-  "Aprobación manual y trazabilidad",
-  "Asistencia en casos ambiguos",
+  "Página para tu local",
+  "Catálogo de productos",
+  "Ubicación y horarios",
+  "WhatsApp a un toque",
+  "Pagos y envíos configurados",
+  "Mantenimiento opcional",
 ];
 
-export function PlatformModules({ lang = 'es' }: { lang?: string }) {
+export function PlatformModules() {
   const [activeStep, setActiveStep] = useState(2);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.1 });
@@ -42,19 +42,19 @@ export function PlatformModules({ lang = 'es' }: { lang?: string }) {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D0D0D] border border-[#292929] text-xs font-mono text-[#C5C5C5] mb-5">
             <Database className="w-3.5 h-3.5 text-[#E5E5E5]" />
-            <span>ARQUITECTURA DEL SISTEMA</span>
+            <span>SOLUCIONES PARA TU NEGOCIO</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight leading-tight">
-            Financhx OS: Tres módulos<br className="hidden sm:block" /> diseñados para operar en armonía.
+            Todo lo que tu negocio necesita<br className="hidden sm:block" /> para verse profesional.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#C5C5C5] leading-relaxed">
-            Una plataforma modular donde cada componente resuelve un pilar específico de las operaciones financieras empresariales.
+            Desde una página para tu local hasta una tienda online lista para vender, con ayuda directa cuando la necesites.
           </p>
         </motion.div>
 
         <div className="space-y-6">
 
-          {/* ── MODULE 01: RECONCILE ── */}
+          {/* ── SOLUTION 01 ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -74,23 +74,23 @@ export function PlatformModules({ lang = 'es' }: { lang?: string }) {
               {/* Left: info */}
               <div className="lg:col-span-6 space-y-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-white text-[#050505] text-xs font-mono font-bold">MÓDULO 01 — PRODUCTO NÚCLEO</span>
+                  <span className="px-3 py-1 rounded-full bg-white text-[#050505] text-xs font-mono font-bold">SOLUCIÓN 01</span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/40/10 text-[#22D3A5] border border-[#22D3A5]/20 text-xs font-mono">
                     <span className="w-1.5 h-1.5 rounded-full bg-white/40 animate-pulse" />
-                    En desarrollo activo
+                    Para tu local
                   </span>
                 </div>
 
                 <div>
                   <div className="flex items-center gap-3 mb-1">
                     <FinanchxLogo size="sm" showText={false} />
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">Financhx Reconcile</h3>
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">Página Web Comercial</h3>
                   </div>
-                  <p className="text-sm font-mono text-[#C5C5C5]">Conciliación Bancaria y Facturación Inteligente</p>
+                  <p className="text-sm font-mono text-[#C5C5C5]">Para barberías, servicios y comercios</p>
                 </div>
 
                 <p className="text-sm text-[#C5C5C5] leading-relaxed">
-                  Importá extractos bancarios y registros de facturación, identificá coincidencias automáticas, detectá desfasajes y retenciones, y gestioná revisiones pendientes con trazabilidad auditable completa.
+                  Una página rápida para mostrar tus horarios, ubicación en Google Maps, precios y un botón directo a tu WhatsApp.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -103,10 +103,10 @@ export function PlatformModules({ lang = 'es' }: { lang?: string }) {
                 </div>
 
                 <a
-                  href="#reconcile"
+                  href="#acceso-anticipado"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#D1D1D1] text-[#050505] text-xs font-bold transition-all active:scale-[0.97]"
                 >
-                  <span>Ver demostración interactiva</span>
+                  <span>Pedir demo sin compromiso</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -114,8 +114,8 @@ export function PlatformModules({ lang = 'es' }: { lang?: string }) {
               {/* Right: pipeline */}
               <div className="lg:col-span-6 bg-[#050505] p-5 rounded-2xl border border-[#292929]">
                 <div className="flex items-center justify-between text-xs font-mono text-[#C5C5C5] mb-4">
-                  <span>FLUJO DE CONCILIACIÓN CONTINUA</span>
-                  <span className="bg-[#171717] border border-[#292929] px-2 py-0.5 rounded text-[10px] text-[#E5E5E5]">ARQUITECTURA MODULAR</span>
+                  <span>ASÍ LO HACEMOS</span>
+                  <span className="bg-[#171717] border border-[#292929] px-2 py-0.5 rounded text-[10px] text-[#E5E5E5]">SIN VUELTAS</span>
                 </div>
                 <div className="space-y-2.5">
                   {pipelineSteps.map((step, idx) => (
@@ -144,14 +144,14 @@ export function PlatformModules({ lang = 'es' }: { lang?: string }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {
-                num: "02", name: "Financhx Optimize", sub: "Optimización de Costos y Flujo de Caja",
+                num: "02", name: "Tienda Online Lista para Vender", sub: "Tiendanube o sitio propio",
                 icon: TrendingUp, color: "text-[#22D3A5]", borderColor: "border-[#22D3A5]/10",
                 desc: "Análisis predictivo de gastos, identificación de ineficiencias recurrentes, proyecciones de tesorería y recomendaciones de ajuste presupuestario.",
                 preview: (
                   <div className="p-4 rounded-xl bg-[#050505] border border-[#292929] space-y-3 font-mono text-xs">
                     <div className="flex justify-between text-[#C5C5C5]">
-                      <span>Proyección Flujo (90 días)</span>
-                      <span className="text-[#22D3A5] font-semibold">+18.4% margen</span>
+                      <span>Tu catálogo, siempre abierto</span>
+                      <span className="text-[#22D3A5] font-semibold">Todos los días</span>
                     </div>
                     <div className="w-full bg-[#292929] h-1.5 rounded-full overflow-hidden">
                       <motion.div
@@ -162,24 +162,24 @@ export function PlatformModules({ lang = 'es' }: { lang?: string }) {
                       />
                     </div>
                     <div className="flex justify-between text-[10px] text-[#858585]">
-                      <span>Análisis de proveedores</span>
-                      <span>3 sugerencias activas</span>
+                      <span>Medios de pago</span>
+                      <span>Envíos configurados</span>
                     </div>
                   </div>
                 ),
-                footer: "Desarrollo programado post-validación de Reconcile."
+                footer: "Cobrá con tarjeta o transferencia y recibí pedidos."
               },
               {
-                num: "03", name: "Financhx Compliance", sub: "Auditoría de Riesgos y Cumplimiento",
+                num: "03", name: "Mantenimiento y Actualizaciones", sub: "Tu web siempre al día",
                 icon: ShieldCheck, color: "text-[#F59E0B]", borderColor: "border-[#F59E0B]/10",
-                desc: "Controles preventivos, detección de anomalías en comprobantes, alertas tempranas y asistencia en auditorías internas y normativas.",
+                desc: "Nos avisás cuando cambien tus precios o tengas productos nuevos y nosotros hacemos los cambios por vos.",
                 preview: (
                   <div className="p-4 rounded-xl bg-[#050505] border border-[#292929] space-y-2 font-mono text-xs">
                     <div className="flex items-center gap-2 text-[#FFFFFF] font-semibold text-[11px]">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#F59E0B]" />
-                      Matriz de control interno
+                      Acompañamiento directo
                     </div>
-                    {["Segregación de aprobaciones", "Detección de desvíos", "Pistas de auditoría exportables"].map(item => (
+                    {["Actualización de precios", "Carga de productos", "Ayuda por WhatsApp"].map(item => (
                       <div key={item} className="flex items-center gap-2 text-[10px] text-[#C5C5C5]">
                         <div className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]/60" />
                         {item}
@@ -187,7 +187,7 @@ export function PlatformModules({ lang = 'es' }: { lang?: string }) {
                     ))}
                   </div>
                 ),
-                footer: "Módulo de asistencia operativa — no garantía legal."
+                footer: "Abono mensual opcional, sin tecnicismos."
               }
             ].map((mod, i) => {
                           return (
@@ -200,10 +200,10 @@ export function PlatformModules({ lang = 'es' }: { lang?: string }) {
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="px-2.5 py-1 rounded bg-[#171717] text-[#C5C5C5] text-xs font-mono border border-[#292929] font-bold">MÓDULO {mod.num}</span>
+                      <span className="px-2.5 py-1 rounded bg-[#171717] text-[#C5C5C5] text-xs font-mono border border-[#292929] font-bold">SOLUCIÓN {mod.num}</span>
                     </div>
                     <span className="text-xs font-mono text-[#858585] flex items-center gap-1.5">
-                      <Clock className="w-3 h-3" /> Planificado
+                      <Clock className="w-3 h-3" /> Disponible
                     </span>
                   </div>
                   <div>

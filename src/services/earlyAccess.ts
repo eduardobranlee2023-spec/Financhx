@@ -1,8 +1,7 @@
 export interface EarlyAccessSubmission {
   nombre: string;
   empresa: string;
-  email: string;
-  cargo?: string;
+  whatsapp: string;
   interes?: string;
   mensaje?: string;
 }
@@ -21,18 +20,10 @@ export async function submitEarlyAccess(
   data: EarlyAccessSubmission
 ): Promise<SubmissionResponse> {
   // Validación básica del lado cliente
-  if (!data.email || !data.nombre || !data.empresa) {
+  if (!data.whatsapp.trim() || !data.nombre.trim() || !data.empresa.trim()) {
     return {
       success: false,
       message: "Por favor completá los campos obligatorios.",
-    };
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(data.email)) {
-    return {
-      success: false,
-      message: "Por favor ingresá un correo corporativo válido.",
     };
   }
 

@@ -7,59 +7,62 @@ import {
   Database,
   Building,
   Workflow,
-  Cpu,
   ArrowRight,
   Check,
   Send,
 } from "lucide-react";
 
-export function CustomSoftwareSection({ lang = 'es' }: { lang?: string }) {
+export function CustomSoftwareSection() {
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     nombre: "",
     empresa: "",
     email: "",
-    tipoProyecto: "Aplicación Web Empresarial",
+    tipoProyecto: "Página Web",
     descripcion: "",
   });
 
   const services = [
     {
       icon: Code2,
-      title: "Desarrollo de aplicaciones web",
+      title: "Barbería & Perfumería Árabe",
       description:
-        "Sistemas web robustos, modulares y escalables construidos con arquitecturas modernas en la nube.",
+        "Tres tiendas online y una web comercial para mostrar sus productos y servicios.",
+      url: "https://arabianperfumes-arg.vercel.app/",
+      type: "Tienda online",
     },
     {
       icon: Globe,
-      title: "Sitios web corporativos",
+      title: "MorShop",
       description:
-        "Experiencias digitales institucionales de alto impacto que comunican con precisión la propuesta de valor de tu compañía.",
+        "Tienda online para descubrir productos y hacer pedidos desde cualquier dispositivo.",
+      url: "https://morshop.vercel.app/",
+      type: "Tienda online",
     },
     {
       icon: Database,
-      title: "Sistemas de gestión internos",
+      title: "My Librería",
       description:
-        "Plataformas a medida (backoffice, paneles de control, ERPs ligeros) para centralizar la operación interna de tu equipo.",
+        "Página web comercial para conocer el local y encontrar sus productos.",
+      url: "https://my-libreria.vercel.app/",
+      type: "Sitio web",
     },
     {
       icon: Building,
-      title: "Plataformas empresariales",
+      title: "SR Eventos",
       description:
-        "Software B2B diseñado para coordinar operaciones de alta complejidad, permisos granulares y múltiples áreas de negocio.",
+        "Sitio web para presentar servicios y propuestas para eventos.",
+      url: "https://sr-eventos.vercel.app/",
+      type: "Sitio web",
     },
     {
       icon: Workflow,
-      title: "Automatización de procesos",
+      title: "Invitaciones Digitales",
       description:
-        "Eliminación de tareas repetitivas mediante conectores, pipelines automáticos y flujos de trabajo eficientes.",
-    },
-    {
-      icon: Cpu,
-      title: "Soluciones digitales personalizadas",
-      description:
-        "Integración de APIs bancarias, pasarelas de cobro, microservicios y sincronización de datos entre herramientas heredadas.",
+        "Invitaciones online para XV de Tatiana y Patricia & Fabián.",
+      url: "https://invitacion-xv-tatiana.vercel.app/",
+      type: "Sitio web",
     },
   ];
 
@@ -86,15 +89,15 @@ export function CustomSoftwareSection({ lang = 'es' }: { lang?: string }) {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-12 pb-6 border-b border-[#303030]/70">
           <div>
             <span className="text-xs font-mono text-[#E5E5E5] tracking-wider uppercase font-semibold block mb-1">
-              DIVISIÓN DE INGENIERÍA DIGITAL
+              PROYECTOS REALES
             </span>
             <div className="text-sm text-[#D0D0D0]">
-              Línea de servicios profesionales independiente a los productos de Financhx OS
+              Trabajos que muestran lo que podemos hacer por tu negocio.
             </div>
           </div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#101010] border border-[#303030] text-xs font-mono text-[#D0D0D0]">
             <span className="w-2 h-2 rounded-full bg-[#E5E5E5]" />
-            Consultoría y Desarrollo Tecnológico
+            Diseño para comercios locales
           </div>
         </div>
 
@@ -102,29 +105,28 @@ export function CustomSoftwareSection({ lang = 'es' }: { lang?: string }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
           <div className="lg:col-span-8 space-y-4">
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[#FFFFFF] tracking-tight leading-tight">
-              Tu empresa es única.{" "}
+              Negocios que ya confían en nosotros.{" "}
               <span className="bg-gradient-to-r from-[#FFFFFF] via-[#E2E2E2] to-[#E5E5E5] bg-clip-text text-transparent block sm:inline">
-                Su software también debería serlo.
+                Mirá algunos de nuestros trabajos.
               </span>
             </h2>
             <p className="text-base sm:text-lg text-[#D0D0D0] max-w-2xl leading-relaxed">
-              Desarrollamos tecnología adaptada a las necesidades de tu empresa.
-              Creamos soluciones digitales que responden a tus reglas de negocio específicas, sin los límites de las plataformas genéricas enlatadas.
+              Proyectos reales funcionando hoy. Sitios web y tiendas online pensados para que cada negocio se muestre mejor.
             </p>
           </div>
 
           <div className="lg:col-span-4 flex lg:justify-end">
-            <button
-              onClick={() => setInquiryModalOpen(true)}
+            <a
+              href="#acceso-anticipado"
               className="inline-flex items-center gap-2.5 px-6 py-3.5 text-xs font-semibold text-white bg-[#1B1B1B] hover:bg-[#1E2533] border border-[#E5E5E5]/60 hover:border-[#E5E5E5] rounded-xl transition-all shadow-md group"
             >
-              <span>Contanos tu proyecto</span>
+              <span>Pedir demo sin compromiso</span>
               <ArrowRight className="w-4 h-4 text-[#E5E5E5] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </a>
           </div>
         </div>
 
-        {/* Services Grid (6 cards) */}
+        {/* Project cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => {
             const Icon = service.icon;
@@ -153,41 +155,40 @@ export function CustomSoftwareSection({ lang = 'es' }: { lang?: string }) {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-[#303030]/60 flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-[#8F8F8F]">A medida</span>
-                  <button
-                    onClick={() => {
-                      setFormData((prev) => ({ ...prev, tipoProyecto: service.title }));
-                      setInquiryModalOpen(true);
-                    }}
+                  <span className="text-[11px] font-mono text-[#8F8F8F]">{service.type}</span>
+                  <a
+                    href={service.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-xs text-[#E5E5E5] hover:text-[#FFFFFF] font-medium flex items-center gap-1 transition-colors"
                   >
-                    <span>Consultar</span>
+                    <span>Ver sitio</span>
                     <ArrowRight className="w-3 h-3" />
-                  </button>
+                  </a>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Engineering Principles Banner */}
+        {/* What our projects include */}
         <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#101010] border border-[#303030] grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <div className="text-xs font-mono text-[#E5E5E5] font-semibold mb-1">ARQUITECTURA MODERNA</div>
+            <div className="text-xs font-mono text-[#E5E5E5] font-semibold mb-1">PENSADO PARA CELULAR</div>
             <p className="text-xs text-[#D0D0D0] leading-relaxed">
-              Desarrollamos con tecnologías confiables y código limpio para garantizar mantenibilidad a largo plazo.
+              Tus clientes pueden ver la información y escribirte desde el teléfono.
             </p>
           </div>
           <div>
-            <div className="text-xs font-mono text-[#E5E5E5] font-semibold mb-1">INTERFACES CENTRADAS EN USUARIO</div>
+            <div className="text-xs font-mono text-[#E5E5E5] font-semibold mb-1">LISTO PARA VENDER</div>
             <p className="text-xs text-[#D0D0D0] leading-relaxed">
-              Diseño de experiencia enfocado en la agilidad diaria del usuario empresarial, eliminando fricciones innecesarias.
+              Mostrá tus productos, aceptá pagos y coordiná envíos en tu tienda online.
             </p>
           </div>
           <div>
-            <div className="text-xs font-mono text-[#E5E5E5] font-semibold mb-1">ACOMPAÑAMIENTO INTEGRAL</div>
+            <div className="text-xs font-mono text-[#E5E5E5] font-semibold mb-1">SEGUIMOS EN CONTACTO</div>
             <p className="text-xs text-[#D0D0D0] leading-relaxed">
-              Desde la conceptualización funcional y el prototipado hasta la puesta en marcha y soporte continuo.
+              Te ayudamos a publicar y mantener tu página al día.
             </p>
           </div>
         </div>
@@ -211,20 +212,20 @@ export function CustomSoftwareSection({ lang = 'es' }: { lang?: string }) {
                 </div>
                 <h3 className="text-lg font-bold text-[#FFFFFF]">Consulta recibida</h3>
                 <p className="text-xs text-[#D0D0D0] max-w-sm mx-auto leading-relaxed">
-                  Gracias por tu interés en nuestros servicios de desarrollo. Nos contactaremos a la brevedad para coordinar una primera conversación técnica.
+                  Gracias por tu interés. Te escribimos para conocer tu negocio y preparar una muestra gratis.
                 </p>
               </div>
             ) : (
               <div>
                 <div className="mb-6">
                   <span className="text-xs font-mono text-[#E5E5E5] uppercase">
-                    Software a Medida
+                    Muestra gratis
                   </span>
                   <h3 className="text-xl font-bold text-[#FFFFFF] mt-1">
                     Contanos tu proyecto
                   </h3>
                   <p className="text-xs text-[#D0D0D0] mt-1">
-                    Completá los datos y nuestro equipo técnico se pondrá en contacto para analizar los requerimientos.
+                    Dejanos tus datos y te contactamos por WhatsApp para conocer qué necesitás.
                   </p>
                 </div>
 
@@ -246,20 +247,20 @@ export function CustomSoftwareSection({ lang = 'es' }: { lang?: string }) {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-mono text-[#D0D0D0] mb-1">
-                        Empresa *
+                        Nombre de tu local *
                       </label>
                       <input
                         type="text"
                         required
                         value={formData.empresa}
                         onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
-                        placeholder="Nombre de la empresa"
+                        placeholder="Nombre de tu negocio"
                         className="w-full px-3.5 py-2.5 rounded-lg bg-[#050505] border border-[#303030] text-xs text-[#FFFFFF] placeholder-[#8F8F8F] focus:outline-none focus:border-[#E5E5E5]"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-mono text-[#D0D0D0] mb-1">
-                        Correo Corporativo *
+                        WhatsApp *
                       </label>
                       <input
                         type="email"
