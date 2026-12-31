@@ -50,6 +50,14 @@
     0%, 100% { opacity: 0.2; }
     50% { opacity: 0.45; }
   }
+  @keyframes background-paths-forward {
+    from { transform: translate3d(-1.5%, -0.5%, 0); }
+    to { transform: translate3d(1.5%, 0.5%, 0); }
+  }
+  @keyframes background-paths-reverse {
+    from { transform: translate3d(1.5%, 0.5%, 0); }
+    to { transform: translate3d(-1.5%, -0.5%, 0); }
+  }
   --animate-shimmer: shimmer 3s linear infinite;
   --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
   --animate-border-beam: border-beam calc(var(--duration, 12) * 1s) infinite linear;
@@ -57,6 +65,8 @@
   --animate-marquee: marquee 30s linear infinite;
   --animate-fade-in-up: fade-in-up 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
   --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+  --animate-background-paths-forward: background-paths-forward 48s ease-in-out infinite alternate;
+  --animate-background-paths-reverse: background-paths-reverse 58s ease-in-out infinite alternate;
 }
 
 :root {

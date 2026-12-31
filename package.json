@@ -9,8 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@splinetool/react-spline": "^4.1.0",
-    "@splinetool/runtime": "^2.0.126",
     "clsx": "^2.1.1",
     "lucide-react": "^1.63.0",
     "motion": "^14.9.0",
