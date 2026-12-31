@@ -1,32 +1,30 @@
-"use client";
-
 type FloatingPathsProps = {
   position: number;
 };
 
 function FloatingPaths({ position }: FloatingPathsProps) {
   const paths = Array.from({ length: 18 }, (_, index) => {
-    const offset = index * 6;
-    const spread = index * 4 * position;
+    const offset = index * 16;
+    const spread = index * 12 * position;
 
     return {
       id: index,
-      d: `M-${380 - spread} -${189 + offset}C-${380 - spread} -${
-        189 + offset
-      } -${312 - spread} ${216 - offset} ${152 - spread} ${
-        343 - offset
-      }C${616 - spread} ${470 - offset} ${684 - spread} ${
-        875 - offset
-      } ${684 - spread} ${875 - offset}`,
-      opacity: 0.08 + index * 0.008,
-      width: 0.5 + index * 0.025,
+      d: `M-${220 + spread} ${130 + offset}C${120 + spread} ${
+        -90 + offset
+      } ${380 + spread} ${760 - offset} ${760 + spread} ${
+        450 - offset
+      }C${1040 + spread} ${230 + offset} ${1210 + spread} ${
+        300 - offset
+      } ${1600 + spread} ${190 + offset}`,
+      opacity: 0.18 + index * 0.016,
+      width: 0.6 + index * 0.04,
     };
   });
 
   return (
     <svg
       className="h-full w-full text-white"
-      viewBox="0 0 696 316"
+      viewBox="0 0 1440 900"
       fill="none"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
@@ -51,13 +49,13 @@ export function BackgroundPaths() {
       className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
       aria-hidden="true"
     >
-      <div className="absolute inset-[-8%] animate-background-paths-forward opacity-70">
+      <div className="hero-paths-forward absolute inset-[-12%] opacity-75">
         <FloatingPaths position={1} />
       </div>
-      <div className="absolute inset-[-8%] animate-background-paths-reverse opacity-45">
+      <div className="hero-paths-reverse absolute inset-[-12%] opacity-55">
         <FloatingPaths position={-1} />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#050505]/10 to-[#050505]/80" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-[#050505]/70" />
     </div>
   );
 }
