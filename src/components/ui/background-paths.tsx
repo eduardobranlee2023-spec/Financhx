@@ -16,8 +16,8 @@ function FloatingPaths({ position }: FloatingPathsProps) {
       }C${1040 + spread} ${230 + offset} ${1210 + spread} ${
         300 - offset
       } ${1600 + spread} ${190 + offset}`,
-      opacity: 0.18 + index * 0.016,
-      width: 0.6 + index * 0.04,
+      opacity: 0.3 + index * 0.02,
+      width: 0.8 + index * 0.04,
     };
   });
 
@@ -49,10 +49,10 @@ export function BackgroundPaths() {
       className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
       aria-hidden="true"
     >
-      <div className="hero-paths-forward absolute inset-[-12%] opacity-75">
+      <div className="hero-paths-forward absolute inset-[-12%] opacity-85">
         <FloatingPaths position={1} />
       </div>
-      <div className="hero-paths-reverse absolute inset-[-12%] opacity-55">
+      <div className="hero-paths-reverse absolute inset-[-12%] opacity-65">
         <FloatingPaths position={-1} />
       </div>
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-[#050505]/70" />
