@@ -1,14 +1,11 @@
-// @ts-nocheck
 'use client';
 
 import { cn } from '@/lib/utils';
 import React, {
   useRef,
   useState,
-  MouseEvent,
   useContext,
   createContext,
-  useEffect,
 } from 'react';
 
 interface SpotlightProps {
@@ -66,32 +63,19 @@ export function SpotLightItem({ children, className }: SpotlightItemProps) {
   const { HoverFocusSpotlight, ProximitySpotlight, CursorFlowGradient } = useSpotlight();
   const boxWrapper = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0,
-  });
 
-  useEffect(() => {
-    const updateMousePosition = (ev: MouseEvent | any) => {
-      setMousePosition({ x: ev.clientX, y: ev.clientY });
-    };
-    window.addEventListener('mousemove', updateMousePosition);
-    return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
-    };
-  }, []);
-
-  const [overlayColor, setOverlayColor] = useState({ x: 0, y: 0 });
-  const handleMousemove = ({ currentTarget, clientX, clientY }: any): void => {
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
+    const { currentTarget, clientX, clientY } = event;
     const { left, top } = currentTarget.getBoundingClientRect();
-    const x = clientX - left;
-    const y = clientY - top;
-    setOverlayColor({ x, y });
+    currentTarget.style.setProperty('--spotlight-local-x', `${clientX - left}px`);
+    currentTarget.style.setProperty('--spotlight-local-y', `${clientY - top}px`);
+    currentTarget.style.setProperty('--spotlight-client-x', `${clientX}px`);
+    currentTarget.style.setProperty('--spotlight-client-y', `${clientY}px`);
   };
 
   return (
     <div
-      onMouseMove={handleMousemove}
+      onPointerMove={handlePointerMove}
       onMouseEnter={() => CursorFlowGradient && setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       ref={boxWrapper}
@@ -104,7 +88,8 @@ export function SpotLightItem({ children, className }: SpotlightItemProps) {
         <div
           className='pointer-events-none absolute opacity-0 z-50 rounded-xl w-full h-full group-hover:opacity-100 transition duration-300'
           style={{
-            background: `radial-gradient(250px circle at ${overlayColor.x}px ${overlayColor.y}px, rgba(255, 255, 255, 0.08), transparent 80%)`,
+            background:
+              'radial-gradient(250px circle at var(--spotlight-local-x, 0px) var(--spotlight-local-y, 0px), rgba(255, 255, 255, 0.08), transparent 80%)',
           }}
         />
       )}
@@ -112,7 +97,8 @@ export function SpotLightItem({ children, className }: SpotlightItemProps) {
         <div
           className='absolute opacity-0 group-hover:opacity-100 z-10 inset-0 bg-fixed rounded-lg pointer-events-none'
           style={{
-            background: `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255, 255, 255, 0.06) 0%, transparent 20%) fixed`,
+            background:
+              'radial-gradient(circle at var(--spotlight-client-x, 0px) var(--spotlight-client-y, 0px), rgba(255, 255, 255, 0.06) 0%, transparent 20%) fixed',
           }}
         />
       )}
@@ -120,7 +106,8 @@ export function SpotLightItem({ children, className }: SpotlightItemProps) {
         <div
           className='absolute inset-0 z-0 bg-fixed rounded-lg pointer-events-none'
           style={{
-            background: `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255, 255, 255, 0.04) 0%, transparent 20%) fixed`,
+            background:
+              'radial-gradient(circle at var(--spotlight-client-x, 0px) var(--spotlight-client-y, 0px), rgba(255, 255, 255, 0.04) 0%, transparent 20%) fixed',
           }}
         />
       )}
