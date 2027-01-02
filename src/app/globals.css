@@ -60,21 +60,38 @@
 }
 
 @keyframes hero-paths-forward {
-  from { transform: translate3d(-7%, 2%, 0); }
-  to { transform: translate3d(7%, -2%, 0); }
+  from { transform: translate3d(-9%, 3%, 0); }
+  to { transform: translate3d(9%, -3%, 0); }
 }
 
 @keyframes hero-paths-reverse {
-  from { transform: translate3d(7%, -2%, 0); }
-  to { transform: translate3d(-7%, 2%, 0); }
+  from { transform: translate3d(9%, -3%, 0); }
+  to { transform: translate3d(-9%, 3%, 0); }
 }
 
 .hero-paths-forward {
-  animation: hero-paths-forward 14s linear infinite alternate;
+  animation: hero-paths-forward 4.5s ease-in-out infinite alternate;
 }
 
 .hero-paths-reverse {
-  animation: hero-paths-reverse 19s linear infinite alternate;
+  animation: hero-paths-reverse 5.8s ease-in-out infinite alternate;
+}
+
+@media (max-width: 767px) {
+  .hero-paths-forward {
+    animation-duration: 3.5s;
+  }
+
+  .hero-paths-reverse {
+    animation-duration: 4.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-paths-forward,
+  .hero-paths-reverse {
+    animation: none;
+  }
 }
 
 :root {
