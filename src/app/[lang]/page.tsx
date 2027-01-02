@@ -17,6 +17,7 @@ import { VideoDemoSection } from "@/components/VideoDemoSection";
 import { TransferConceptSection } from "@/components/TransferConceptSection";
 import { MotionLabSection } from "@/components/MotionLabSection";
 import { UILayoutsMotionSection } from "@/components/UILayoutsMotionSection";
+import { QuickContactBar } from "@/components/QuickContactBar";
 
 export function generateStaticParams() {
   return [{ lang: "es" }, { lang: "en" }];
@@ -68,6 +69,7 @@ export default async function HomePage({
         <EarlyAccessForm dict={dict.earlyAccess} />
       </main>
       <Footer dict={dict.footer} lang="es" />
+      <QuickContactBar />
     </div>
   );
 }
